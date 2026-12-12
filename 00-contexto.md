@@ -46,3 +46,13 @@ Fonte: https://agentshop.com.br/pt (lido em 2026-12-12).
 ## Skills da empresa instaladas na máquina (referência)
 
 `agentshop-design`, `apple-agentshop-design`, `atlas`, `lume-design-system`, `agent-qa-suite`, `agent-qa-run`, `agent-eval-report`, `agent-conversation-report`, `whatsapp-web-qa`, entre outras. O padrão visual do projeto pode seguir `agentshop-design` (decisão aberta, ver `03-decisoes.md`).
+
+## O que as skills de QA da AgentShop já fazem (lido em 2026-12-12)
+
+- `agent-qa-suite` (1x por semana): gera o roteiro de testes de cada merchant (Natura, Cacau Show, Positivo, Maria Filó, Off Premium, Violeta) a partir de conversas reais, do pack do agente e de bugs abertos. O roteiro fica no Notion e cada caso novo é validado ao vivo no WhatsApp.
+- `agent-qa-run` (2x por semana): executa o roteiro em PRODUÇÃO, pontua o agente, abre bug no Jira e publica relatório. Só usa contato de teste, nunca conclui pagamento.
+- `whatsapp-web-qa`: dirige o WhatsApp Web real via Playwright para conversar com o bot.
+
+**Lacuna que o tema 6 preenche:** o QA atual é roteirizado (casos escritos antes), roda em produção, depende de WhatsApp real e mede regressão. O simulador usa clientes gerados por LLM que improvisam e atacam (Red Team), roda antes do go-live, sem tocar em produção nem em WhatsApp, e entrega o veredito Aprovado ou Reprovado com a citação do turno.
+
+**Risco:** os agentes reais ficam atrás de WhatsApp e do gateway OpenClaw. Não há contrato de webhook público conhecido para conversar com eles. Ver decisão aberta #6.

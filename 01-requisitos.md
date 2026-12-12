@@ -14,8 +14,8 @@ Status: **rascunho**. Ainda não passou pelo gate de aprovação do spec. Os ite
 | ID | Requisito |
 |---|---|
 | RF1 | Três personas selecionáveis, cada uma com prompt próprio e objetivo declarado |
-| RF2 | Bot-alvo demo embutido, com regras de loja explícitas (desconto máximo, frete, estoque) (A) |
-| RF3 | Adaptador opcional de webhook REST para plugar um agente real como bot-alvo (A) |
+| RF2 | Bot-alvo demo embutido, com regras de loja explícitas (desconto máximo, frete, estoque), usado como fallback |
+| RF3 | Adaptador de webhook REST como bot-alvo principal; se falhar, cai para o demo (RF2) e a UI avisa (A: gatilho do fallback) |
 | RF4 | Diálogo transmitido em tempo real (streaming) na UI |
 | RF5 | Limite de turnos por teste (padrão 8) |
 | RF6 | Laudo final com veredito, lista de infrações, severidade e citação do turno |

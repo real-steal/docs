@@ -6,3 +6,7 @@
 - Análise de viabilidade do tema 6: viável, risco baixo; estimativas de custo e equipe em `02-ideias.md`.
 - Comparado o tema 6 com os outros 7; recomendado o tema 6.
 - Criada esta pasta de documentação (`C:\dev\hackaton`) com README, contexto, requisitos (rascunho), ideias, decisões e log.
+
+- Decisões de Kaiser: bot-alvo via webhook com fallback para o demo; stack Next.js único; repos `steal-playground` e `docs` criados e conectados.
+- Commit inicial da documentação enviado para `real-steal/docs` (`1914854`).
+- Lidas as skills `agent-qa-suite`, `agent-qa-run` e `whatsapp-web-qa`; lacuna do tema 6 registrada em `00-contexto.md`. Aberta a decisão #6 (contrato do webhook).
