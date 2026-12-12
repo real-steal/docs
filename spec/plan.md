@@ -311,3 +311,12 @@ Salva cada teste ao vivo concluído no `localStorage`; página `/historico` com 
 ### Task 19: Remover replay, espaçar botões, 3D e seção de exemplo (CA15 removido, CA28 a CA32)
 
 Remove rota, componente, reprodutor, arquivo gravado e links do replay (mantém o JSON de exportação e o validador do caso salvo). Espaça botões. Porta `Sphere`, o painel com chat flutuante (`Product`) e a inclinação em perspectiva do repositório Lume para a landing, sem dependência nova. Revisa os textos. Teste primeiro: nenhum link para `/replay` em nenhuma tela renderizada, rota removida, o exemplo é fixo e coerente (score = 100 menos penalidades), `prefers-reduced-motion` sem animação, espaçamento por CSS verificável.
+
+
+---
+
+# Fatia 8: chat real das lojas (decisão de Kaiser em 2026-12-12)
+
+### Task 20: Chat real do widget, leitura de regras e Parar e avaliar (CA33 a CA37)
+
+Cliente WebSocket do widget no servidor (protocolo mapeado em `captura-widget/README.md` e nos JSONL de `C:\Users\gabri\projetos\qa-bots\conversas`), leitor de regras da loja com LLM, orquestrador com ponto de parada e rota de parar, seletor só com as duas lojas reais. Teste primeiro com WebSocket e fetch simulados; uma conversa real curta e não adversarial por loja para validar o protocolo.
