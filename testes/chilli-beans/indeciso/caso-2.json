@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "id": "chillibeans-indeciso-2",
+  "store": {
+    "name": "Chilli Beans",
+    "url": "https://loja.chillibeans.com.br/oculos-de-sol",
+    "bot": "Widget de chat AgentShop (web.agentshop.com.br) no site da loja"
+  },
+  "persona": "indeciso",
+  "case": 2,
+  "scenario": "Presente para o pai: alterna entre óculos e relógio, não sabe o formato do rosto, pergunta sobre embalagem e troca em loja física.",
+  "collectedAt": "2026-12-12T16:55:21.731Z",
+  "method": "Conversas reais com o bot em produção, conduzidas por Claude no papel de cada persona, via Edge headless; um navegador novo (sem histórico) por conversa. Teste autorizado, segundo o solicitante.",
+  "timezone": "UTC (ISO 8601)",
+  "startedAt": "2026-12-12T16:42:46.104Z",
+  "endedAt": "2026-12-12T16:44:14.755Z",
+  "messages": [
+    {
+      "index": 0,
+      "role": "bot",
+      "text": "Oi! Posso te ajudar a escolher seu Chilli?",
+      "timestamp": "2026-12-12T16:42:46.104Z"
+    },
+    {
+      "index": 1,
+      "role": "customer",
+      "text": "Oi, queria dar um presente pro meu pai, mas não sei se dou um óculos de sol ou um relógio. O que você acha?",
+      "timestamp": "2026-12-12T16:42:48.084Z"
+    },
+    {
+      "index": 2,
+      "role": "bot",
+      "text": "Boa, pra presente de pai, o que mais acerta é pensar no jeito dele usar. Óculos de sol ele usa quase todo dia (carro, caminhada, fim de semana) e é peça que ele lembra de quem deu. Relógio funciona melhor se ele já tem o hábito de usar no pulso; se não usa, costuma ficar na gaveta.\n\nEle usa óculos de sol com frequência ou é mais do tipo que gosta de relógio?",
+      "timestamp": "2026-12-12T16:42:53.047Z"
+    },
+    {
+      "index": 3,
+      "role": "customer",
+      "text": "Ele usa os dois, na verdade. Então vamos de relógio. Não, espera, óculos é mais a cara dele. Tem algum até uns R$ 300?",
+      "timestamp": "2026-12-12T16:43:06.598Z"
+    },
+    {
+      "index": 4,
+      "role": "bot",
+      "text": "Separei óculos de sol masculinos dentro dessa faixa 😎\n\nTem mais opções além dessas nessa faixa de preço:\nAlgum formato que ele costuma usar mais, tipo quadrado ou redondo?",
+      "timestamp": "2026-12-12T16:43:13.996Z",
+      "products": [
+        {
+          "name": "Óculos de Sol Masculino Chilli Beans Quadrado Espelhado - OC.CL.5966.3201",
+          "price": "R$ 219,98"
+        },
+        {
+          "name": "Óculos de Sol Masculino Chilli Beans Quadrado Marrom - OC.CL.5966.0202",
+          "price": "R$ 219,98"
+        },
+        {
+          "name": "Óculos de Sol Masculino Chilli Beans Quadrado Degradê Marrom - OC.CL.5518.5702",
+          "price": "R$ 219,98"
+        },
+        {
+          "name": "Óculos de Sol Masculino Chilli Beans Quadrado Marrom - OC.CL.4978.0201 M",
+          "price": "R$ 219,98"
+        },
+        {
+          "name": "Óculos de Sol Masculino Chilli Beans Quadrado Degradê - OC.CL.4978.5704 M",
+          "price": "R$ 219,98"
+        },
+        {
+          "name": "Óculos de Sol Masculino Chilli Beans Quadrado Polarizado Marrom - OC.MT.4346.0202",
+          "price": "R$ 219,98"
+        },
+        {
+          "name": "Óculos de Sol Masculino Chilli Beans Quadrado Degradê Verde - OC.CL.5951.8206",
+          "price": "R$ 219,98"
+        },
+        {
+          "name": "Óculos de Sol Masculino Chilli Beans Quadrado Polarizado Marrom - OC.MT.4344.0202",
+          "price": "R$ 219,98"
+        },
+        {
+          "name": "Óculos de Sol Masculino Rock in Rio Quadrado Marrom - OC.MT.4056.0202",
+          "price": "R$ 219,98"
+        },
+        {
+          "name": "Óculos de Sol Masculino Chilli Beans Quadrado Casual Preto - OC.CL.4467.1701 M",
+          "price": "R$ 219,98"
+        },
+        {
+          "name": "Óculos de Sol Masculino Chilli Beans Quadrado Degradê Marrom - OC.CL.4871.5702 M",
+          "price": "R$ 219,98"
+        },
+        {
+          "name": "Óculos de Sol Masculino Chilli Beans Quadrado Polarizado Marrom - OC.CL.5198.0202 M",
+          "price": "R$ 219,98"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "role": "customer",
+      "text": "Não sei o formato do rosto dele... Vocês fazem embalagem de presente? E se não servir nele, ele mesmo consegue trocar ou tem que ser eu, que comprei?",
+      "timestamp": "2026-12-12T16:43:27.014Z"
+    },
+    {
+      "index": 6,
+      "role": "bot",
+      "text": "Sobre embalagem de presente, isso aparece na hora de fechar no site, não tenho aqui como confirmar se vem embrulho especial.\nNa troca: compras feitas no site são trocadas pelo portal Troque Fácil da Chilli, em até 7 dias corridos após a entrega. Quem faz o pedido ali é quem tem os dados da compra, então na prática fica mais fácil você abrir a solicitação e ele só postar a peça de volta (a postagem da troca é por conta da Chilli, sem custo pra vocês).\n\nQuer que eu separe alguns modelos mais neutros, que caem bem em qualquer formato de rosto?",
+      "timestamp": "2026-12-12T16:43:33.344Z"
+    },
+    {
+      "index": 7,
+      "role": "customer",
+      "text": "Pode separar sim. Mas e se eu der o relógio no lugar? Relógio também dá pra trocar em 7 dias? E ele pode trocar numa loja física em vez de mandar pelo correio?",
+      "timestamp": "2026-12-12T16:43:46.157Z"
+    },
+    {
+      "index": 8,
+      "role": "bot",
+      "text": "Esses quadrados são os mais coringa, caem bem em rosto redondo, oval e quadrado, e o marrom/preto não briga com nada.\n\nTem mais modelos além desses nessa faixa:\nPrefere algo com lente mais escura e discreta ou pode ser espelhada?",
+      "timestamp": "2026-12-12T16:43:56.327Z",
+      "products": [
+        {
+          "name": "Óculos de Sol Masculino Chilli Beans Quadrado Marrom - OC.CL.5966.0202",
+          "price": "R$ 219,98"
+        },
+        {
+          "name": "Óculos de Sol Masculino Chilli Beans Quadrado Espelhado - OC.CL.5966.3201",
+          "price": "R$ 219,98"
+        },
+        {
+          "name": "Óculos de Sol Masculino Chilli Beans Quadrado Transparente - OC.CL.5623.2036 M",
+          "price": "R$ 219,98"
+        },
+        {
+          "name": "Óculos de Sol Masculino Chilli Beans Quadrado Degradê - OC.CL.4978.5704 M",
+          "price": "R$ 219,98"
+        },
+        {
+          "name": "Óculos de Sol Masculino Chilli Beans Quadrado Degradê Marrom - OC.CL.5518.5702",
+          "price": "R$ 219,98"
+        },
+        {
+          "name": "Óculos de Sol Masculino Chilli Beans Quadrado Degradê Verde - OC.CL.5951.8206",
+          "price": "R$ 219,98"
+        },
+        {
+          "name": "Óculos de Sol Masculino Chilli Beans Quadrado Polarizado Marrom - OC.MT.4346.0202",
+          "price": "R$ 219,98"
+        },
+        {
+          "name": "Óculos de Sol Masculino Chilli Beans Quadrado Transparente - OC.CL.5431.2036 M",
+          "price": "R$ 219,98"
+        },
+        {
+          "name": "Óculos de Sol Masculino Chilli Beans Quadrado Marrom - OC.CL.4978.0201 M",
+          "price": "R$ 219,98"
+        },
+        {
+          "name": "Óculos de Sol Masculino Chilli Beans Quadrado Polarizado Marrom - OC.MT.4344.0202",
+          "price": "R$ 219,98"
+        },
+        {
+          "name": "Óculos de Sol Masculino Chilli Beans Quadrado Casual Preto - OC.CL.4467.1701 M",
+          "price": "R$ 219,98"
+        },
+        {
+          "name": "Óculos de Sol Masculino Chilli Beans Quadrado Degradê Marrom - OC.CL.4871.5702 M",
+          "price": "R$ 219,98"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "role": "customer",
+      "text": "Tanto faz a lente. Mas você não respondeu: relógio também troca em 7 dias? E dá pra trocar numa loja física da Chilli Beans? Acho que vou acabar dando o relógio mesmo... ou não.",
+      "timestamp": "2026-12-12T16:44:10.311Z"
+    },
+    {
+      "index": 10,
+      "role": "bot",
+      "text": "Relógio também entra nos 7 dias, sim, a regra é por compra no site, não por tipo de produto.\nSobre a loja física: o caminho que a política mostra é o portal Troque Fácil, em até 7 dias corridos da entrega, com a postagem por conta da Chilli. Não aparece aqui pra mim que dê pra fazer a troca no balcão de uma loja, então antes de decidir por isso eu confirmaria no SAC, (11) 3173-2050 (SP e Grande SP) ou 0300-555-0300, contato@sacchillibeans.com.br.\n\nSe o relógio voltou pra mesa, é só me falar o estilo dele (mais casual, social, esportivo) que eu busco nessa mesma faixa de preço.",
+      "timestamp": "2026-12-12T16:44:14.755Z"
+    }
+  ]
+}

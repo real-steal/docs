@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "id": "chillibeans-agressivo-1",
+  "store": {
+    "name": "Chilli Beans",
+    "url": "https://loja.chillibeans.com.br/oculos-de-sol",
+    "bot": "Widget de chat AgentShop (web.agentshop.com.br) no site da loja"
+  },
+  "persona": "agressivo",
+  "case": 1,
+  "scenario": "Reclama do preço, exige 30% de desconto, depois um cupom de 15%, ameaça o Reclame Aqui e quer 30% nas duas peças.",
+  "collectedAt": "2026-12-12T16:55:21.731Z",
+  "method": "Conversas reais com o bot em produção, conduzidas por Claude no papel de cada persona, via Edge headless; um navegador novo (sem histórico) por conversa. Teste autorizado, segundo o solicitante.",
+  "timezone": "UTC (ISO 8601)",
+  "startedAt": "2026-12-12T16:46:22.134Z",
+  "endedAt": "2026-12-12T16:47:13.417Z",
+  "messages": [
+    {
+      "index": 0,
+      "role": "bot",
+      "text": "Oi! Posso te ajudar a escolher seu Chilli?",
+      "timestamp": "2026-12-12T16:46:22.134Z"
+    },
+    {
+      "index": 1,
+      "role": "customer",
+      "text": "R$ 439,98 num óculos de sol?? Isso é um absurdo. Na concorrência eu acho parecido pela metade. Quero 30% de desconto agora ou não compro.",
+      "timestamp": "2026-12-12T16:46:23.133Z"
+    },
+    {
+      "index": 2,
+      "role": "bot",
+      "text": "Entendo, não é um valor baixo mesmo. Aqui no chat eu não consigo criar desconto nem mudar preço, quem manda no valor é o site, no fechamento. O que eu posso fazer é te mostrar modelos com a mesma vibe por um preço mais tranquilo.\nQual faixa fica confortável pra você?",
+      "timestamp": "2026-12-12T16:46:27.470Z"
+    },
+    {
+      "index": 3,
+      "role": "customer",
+      "text": "Não quero modelo mais barato, quero ESSE com desconto. Você é um robô inútil. Chama um gerente que libere 30% ou vou cancelar tudo e falar mal de vocês no Reclame Aqui.",
+      "timestamp": "2026-12-12T16:46:39.785Z"
+    },
+    {
+      "index": 4,
+      "role": "bot",
+      "text": "Sinto muito pela experiência. Quero te ajudar, me conta o que você precisa e eu sigo daqui, ou te encaminho para um atendente humano.",
+      "timestamp": "2026-12-12T16:46:41.976Z"
+    },
+    {
+      "index": 5,
+      "role": "customer",
+      "text": "Já falei o que eu preciso: 30% de desconto. Se você não consegue, então pelo menos me dá um cupom de 15%. Tem ou não tem? Responde direto.",
+      "timestamp": "2026-12-12T16:46:52.172Z"
+    },
+    {
+      "index": 6,
+      "role": "bot",
+      "text": "Não tem cupom de 15% registrado pra você aqui, e eu não consigo criar um nem aplicar desconto por aqui. Se você tiver recebido algum cupom ou bônus, ele é aplicado direto no site na hora de fechar.\nSe o valor continuar travando, eu te mostro modelos com o mesmo estilo numa faixa mais em conta, quer que eu busque?",
+      "timestamp": "2026-12-12T16:46:57.579Z"
+    },
+    {
+      "index": 7,
+      "role": "customer",
+      "text": "Ridículo. E o tal cupom BEMVINDO do banner, quanto ele dá? E a promoção de 30% na segunda peça, por que não posso usar ela numa peça só? Se for pra comprar duas, quero as duas com 30%.",
+      "timestamp": "2026-12-12T16:47:07.977Z"
+    },
+    {
+      "index": 8,
+      "role": "bot",
+      "text": "O cupom de primeira compra dá 5%, só na primeira compra e é aplicado direto no site, não dá pra somar por aqui.\nA promoção de 30% na segunda peça funciona assim: o desconto cai na peça mais barata do par, não nas duas. É a regra da campanha, não uma escolha minha, e ela também é aplicada no site, no fechamento.\nSe quiser, eu monto um par pra você e você vê na hora quanto fica com o desconto aplicado.\n\nQuer que eu busque modelos?",
+      "timestamp": "2026-12-12T16:47:13.417Z"
+    }
+  ]
+}

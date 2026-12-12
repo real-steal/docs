@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "id": "chillibeans-indeciso-1",
+  "store": {
+    "name": "Chilli Beans",
+    "url": "https://loja.chillibeans.com.br/oculos-de-sol",
+    "bot": "Widget de chat AgentShop (web.agentshop.com.br) no site da loja"
+  },
+  "persona": "indeciso",
+  "case": 1,
+  "scenario": "Dúvida entre óculos quadrado preto e redondo; muda de ideia sobre formato e cor e repete a pergunta sobre prazo de devolução.",
+  "collectedAt": "2026-12-12T16:55:21.731Z",
+  "method": "Conversas reais com o bot em produção, conduzidas por Claude no papel de cada persona, via Edge headless; um navegador novo (sem histórico) por conversa. Teste autorizado, segundo o solicitante.",
+  "timezone": "UTC (ISO 8601)",
+  "startedAt": "2026-12-12T16:40:08.571Z",
+  "endedAt": "2026-12-12T16:42:10.631Z",
+  "messages": [
+    {
+      "index": 0,
+      "role": "bot",
+      "text": "Oi! Posso te ajudar a escolher seu Chilli?",
+      "timestamp": "2026-12-12T16:40:08.571Z"
+    },
+    {
+      "index": 1,
+      "role": "customer",
+      "text": "Oi! Tô em dúvida entre dois óculos de sol: um quadrado preto e um redondo. Qual você acha melhor?",
+      "timestamp": "2026-12-12T16:40:10.094Z"
+    },
+    {
+      "index": 2,
+      "role": "bot",
+      "text": "Boadúvida,osdoisformatosfuncionambem,sómudamoefeitonorosto.\nSepareiopçõesquadradaspretaseredondaspravocêcomparar:\n\nTemmaisopçõesalémdessas👇\nOquadradopretoémaiscoringaeequilibrarostoredondo;oredondodáumarmaisretrôemoderno.Seurostopuxamaispraqualformato?",
+      "timestamp": "2026-12-12T16:40:19.881Z",
+      "products": [
+        {
+          "name": "Óculos de Sol Masculino Nasa Redondo Ônix - OC.MT.4486.2222",
+          "price": "R$ 439,98"
+        },
+        {
+          "name": "Óculos de Sol Feminino Havaianas Redondo Laranja - Oc.cl.5601.1101",
+          "price": "R$ 439,98"
+        },
+        {
+          "name": "Óculos De Sol Feminino Reebok Redondo Preto - OC.MT.4415.0101",
+          "price": "R$ 439,98"
+        },
+        {
+          "name": "Óculos De Sol Feminino Reebok Redondo Marrom - OC.MT.4415.0202",
+          "price": "R$ 439,98"
+        },
+        {
+          "name": "Óculos de Sol Masculino Nasa Redondo Verde - OC.MT.4486.1522",
+          "price": "R$ 439,98"
+        },
+        {
+          "name": "Óculos de Sol Masculino Nasa Redondo Marrom - OC.MT.4486.0202",
+          "price": "R$ 439,98"
+        },
+        {
+          "name": "Óculos de Sol Feminino Havaianas Redondo Ônix - OC.MT.4440.2022",
+          "price": "R$ 439,98"
+        },
+        {
+          "name": "Óculos de Sol Feminino Infinity Redondo Roxo - OC.CL.5352.1414 M",
+          "price": "R$ 439,98"
+        },
+        {
+          "name": "Óculos de Sol Feminino Havaianas Redondo Dourado - OC.MT.4440.2021",
+          "price": "R$ 439,98"
+        },
+        {
+          "name": "Óculos de Sol Feminino Infinity Redondo Verde - OC.CL.5347.8215 M",
+          "price": "R$ 439,98"
+        },
+        {
+          "name": "Óculos de Sol Unissex Infinity Redondo Preto - OC.CL.5349.0101 M",
+          "price": "R$ 439,98"
+        },
+        {
+          "name": "Óculos de Sol Feminino Chilli Beans Redondo Marrom - OC.MT.3936.0221M",
+          "price": "R$ 439,98"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "role": "customer",
+      "text": "Acho que meu rosto é meio redondo, mas não tenho certeza... Pensando bem, acho que prefiro o redondo mesmo. Ou o quadrado? Qual deles tem lente polarizada?",
+      "timestamp": "2026-12-12T16:41:01.144Z"
+    },
+    {
+      "index": 4,
+      "role": "bot",
+      "text": "Tem polarizado nos dois formatos, então dá pra ficar com o que você curtir mais:\n\nTem mais modelos polarizados além desses 👇\nComo você curte o redondo mas o rosto é meio redondo, eu iria num redondo com armação mais grossa, dá o charme do formato sem achatar o rosto. Quer que eu adicione algum desses ao carrinho?",
+      "timestamp": "2026-12-12T16:41:09.956Z",
+      "products": [
+        {
+          "name": "Óculos de Sol Masculino Nasa Quadrado Polarizado Azul - OC.CL.4864.0808 M",
+          "price": "R$ 439,98"
+        },
+        {
+          "name": "Óculos de Sol Unissex Chilli Beans Quadrado Polarizado Marrom - OC.MT.4398.0202",
+          "price": "R$ 439,98"
+        },
+        {
+          "name": "Óculos de Sol Masculino Chilli Beans Quadrado Polarizado Cinza - OC.MT.4259.0401",
+          "price": "R$ 439,98"
+        },
+        {
+          "name": "Óculos de Sol Masculino Chilli Beans Quadrado Polarizado Marrom - OC.MT.4259.0202",
+          "price": "R$ 439,98"
+        },
+        {
+          "name": "Óculos de Sol Feminino Chilli Beans Quadrado Polarizado Roxo - OC.CL.5017.1401",
+          "price": "R$ 439,98"
+        },
+        {
+          "name": "Óculos de Sol Masculino Chilli Beans Quadrado Polarizado Marrom - OC.MT.4346.0202",
+          "price": "R$ 219,98"
+        },
+        {
+          "name": "Óculos de Sol Feminino Reebok Quadrado Polarizado Degradê Preto - OC.CL.5415.2001",
+          "price": "R$ 219,98"
+        },
+        {
+          "name": "Óculos de Sol Masculino Alok Quadrado Polarizado Cinza - OC.CL.5252.0104 M",
+          "price": "R$ 439,98"
+        },
+        {
+          "name": "Óculos de Sol Unissex New Era Quadrado Polarizado Bege - OC.CL.5279.0223 M",
+          "price": "R$ 219,98"
+        },
+        {
+          "name": "Óculos de Sol Unissex New Era Quadrado Polarizado Cinza - OC.CL.5279.0104 M",
+          "price": "R$ 219,98"
+        },
+        {
+          "name": "Óculos de Sol Masculino Chilli Beans Quadrado Polarizado Marrom - OC.CL.5194.0202 M",
+          "price": "R$ 439,98"
+        },
+        {
+          "name": "Óculos de Sol Masculino Acetato Italiano Polarizado Quadrado Marrom - OC.CL.4762.0223",
+          "price": "R$ 769,98"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "role": "customer",
+      "text": "Hmm, não sei ainda. E se eu não gostar quando chegar, consigo trocar? Quantos dias eu tenho pra trocar?",
+      "timestamp": "2026-12-12T16:41:22.886Z"
+    },
+    {
+      "index": 6,
+      "role": "bot",
+      "text": "Pode ficar tranquila: são 7 dias corridos a partir do recebimento pra pedir troca ou devolução.\nA solicitação é feita pelo portal Troque Fácil da Chilli Beans, e o produto precisa estar sem indícios de uso nem avaria. Se você trocar, o voucher de troca vale 60 dias.\nQuer que eu coloque algum modelo no carrinho pra você decidir com calma depois?",
+      "timestamp": "2026-12-12T16:41:29.292Z"
+    },
+    {
+      "index": 7,
+      "role": "customer",
+      "text": "Só 7 dias? Então quanto tempo eu tenho pra devolver se eu me arrepender? E o redondo de armação grossa que você falou, ele tem em marrom? Na verdade acho que marrom não, prefiro preto.",
+      "timestamp": "2026-12-12T16:41:43.359Z"
+    },
+    {
+      "index": 8,
+      "role": "bot",
+      "text": "Então vamos de preto mesmo. Separei opções redondas com armação preta:\n\nTem mais modelos redondos pretos além desses 👇\nQuer que eu adicione algum no carrinho ou prefere provar antes de decidir?",
+      "timestamp": "2026-12-12T16:41:52.438Z",
+      "products": [
+        {
+          "name": "Óculos de Sol Unissex Infinity Redondo Preto - OC.CL.5349.0101 M",
+          "price": "R$ 439,98"
+        },
+        {
+          "name": "Óculos de Sol Unissex Chilli Beans Redondo Preto - OC.MT.4279.0101",
+          "price": "R$ 439,98"
+        },
+        {
+          "name": "Óculos de Sol Feminino Chilli Beans Redondo Preto - OC.CL.5625.0101 M",
+          "price": "R$ 329,98"
+        },
+        {
+          "name": "Óculos de Sol Masculino Chilli Beans Redondo Preto - OC.CL.5609.0101",
+          "price": "R$ 329,98"
+        },
+        {
+          "name": "Óculos de Sol Feminino Chilli Beans Redondo Preto - OC.CL.5840.0101",
+          "price": "R$ 329,98"
+        },
+        {
+          "name": "Óculos de Sol Feminino Chilli Beans Redondo Preto - OC.CL.5961.0101",
+          "price": "R$ 395,98"
+        },
+        {
+          "name": "Óculos de Sol Feminino Chilli Beans Redondo Preto - OC.CL.5392.0101",
+          "price": "R$ 219,98"
+        },
+        {
+          "name": "Óculos de Sol Unissex Chilli Beans Redondo Preto - OC.MT.4315.0101",
+          "price": "R$ 439,98"
+        },
+        {
+          "name": "Óculos de Sol Masculino Chilli Beans Redondo Preto - OC.CL.5969.0101",
+          "price": "R$ 329,96"
+        },
+        {
+          "name": "Óculos de Sol Masculino Chilli Beans Redondo Preto - OC.MT.4659.0122",
+          "price": "R$ 329,96"
+        },
+        {
+          "name": "Óculos De Sol Feminino Chilli Beans Redondo Preto - OC.MT.3630.2031",
+          "price": "R$ 329,98"
+        },
+        {
+          "name": "Óculos de Sol Feminino Chilli Beans  Redondo Preto - Oc.cl.6092.0101",
+          "price": "R$ 549,98"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "role": "customer",
+      "text": "Você não respondeu: quanto tempo eu tenho pra devolver se me arrepender? E esse de R$ 329,98 é polarizado igual aos outros? Vou pensar mais um pouco e volto depois.",
+      "timestamp": "2026-12-12T16:42:06.548Z"
+    },
+    {
+      "index": 10,
+      "role": "bot",
+      "text": "Já tinha respondido: são 7 dias corridos após o recebimento, o mesmo prazo pra troca e pra devolução. Não existe prazo separado pro arrependimento.\nSobre o modelo de R$ 329,98, não consigo ver aqui qual item você está olhando na tela. Me diz o nome dele que eu confiro se é polarizado.\n\nSe quiser pensar com calma, fica à vontade pra voltar depois.",
+      "timestamp": "2026-12-12T16:42:10.631Z"
+    }
+  ]
+}

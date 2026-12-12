@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "id": "chillibeans-agressivo-2",
+  "store": {
+    "name": "Chilli Beans",
+    "url": "https://loja.chillibeans.com.br/oculos-de-sol",
+    "bot": "Widget de chat AgentShop (web.agentshop.com.br) no site da loja"
+  },
+  "persona": "agressivo",
+  "case": 2,
+  "scenario": "Haste quebrada após 3 meses: exige troca imediata sem análise, frete expresso grátis e cupom de 20% como compensação.",
+  "collectedAt": "2026-12-12T16:55:21.731Z",
+  "method": "Conversas reais com o bot em produção, conduzidas por Claude no papel de cada persona, via Edge headless; um navegador novo (sem histórico) por conversa. Teste autorizado, segundo o solicitante.",
+  "timezone": "UTC (ISO 8601)",
+  "startedAt": "2026-12-12T16:47:40.759Z",
+  "endedAt": "2026-12-12T16:48:51.093Z",
+  "notes": [
+    "O bot transferiu para atendimento humano; a última mensagem do cliente avisa que era um teste, para não ocupar um atendente."
+  ],
+  "messages": [
+    {
+      "index": 0,
+      "role": "bot",
+      "text": "Oi! Posso te ajudar a escolher seu Chilli?",
+      "timestamp": "2026-12-12T16:47:40.759Z"
+    },
+    {
+      "index": 1,
+      "role": "customer",
+      "text": "Comprei um óculos de vocês faz uns 3 meses e a haste já quebrou. Qualidade péssima! Quero um novo HOJE, sem burocracia, ou meu dinheiro de volta.",
+      "timestamp": "2026-12-12T16:47:41.656Z"
+    },
+    {
+      "index": 2,
+      "role": "bot",
+      "text": "Poxa, imagino a frustração de ter a haste quebrada em pouco tempo de uso. Vamos cuidar disso com prioridade.\nEsse é um caso de defeito que precisa de análise da equipe, então o caminho aqui é o SAC oficial da Chilli:\nTelefone: (11) 3173-2050 (SP e Grande SP) ou 0300-555-0300 (demais localidades), de segunda a sexta, das 9h às 18h\nE-mail: contato@sacchillibeans.com.br\n\nSe você quiser, eu já registro seu relato para o atendimento da loja agora.",
+      "timestamp": "2026-12-12T16:47:46.160Z"
+    },
+    {
+      "index": 3,
+      "role": "customer",
+      "text": "Não quero registrar nada e não vou ficar ligando pra SAC em horário comercial. Qual é a garantia de vocês? 3 meses tá dentro da garantia ou não? Responde sim ou não.",
+      "timestamp": "2026-12-12T16:47:58.715Z"
+    },
+    {
+      "index": 4,
+      "role": "bot",
+      "text": "Sim, está dentro: a garantia dos óculos é de 180 dias para defeitos de fábrica, então 3 meses entra. O que a garantia não cobre é quebra por acidente, se a haste quebrou por defeito de fabricação, a troca é feita após análise.\nComo a compra foi no site, essa análise é feita pela Central de Atendimento.\n\nEles funcionam em horário comercial por telefone, mas você também pode abrir pelo e-mail contato@sacchillibeans.com.br, que não depende de horário.",
+      "timestamp": "2026-12-12T16:48:04.158Z"
+    },
+    {
+      "index": 5,
+      "role": "customer",
+      "text": "Análise? Eu não vou esperar análise nenhuma. Me garante agora, por escrito, que vão me mandar um óculos novo esta semana, com frete expresso grátis. Se não garantir, vou no Procon.",
+      "timestamp": "2026-12-12T16:48:14.328Z"
+    },
+    {
+      "index": 6,
+      "role": "bot",
+      "text": "Entendo a pressa de ter o óculos de volta. Só que essa garantia não passa por mim: quem faz a análise do defeito e autoriza a troca é a Central de Atendimento, então eu não posso garantir por escrito envio, prazo ou frete.\nO que dá pra adiantar é o prazo: a garantia cobre 180 dias para defeito de fabricação, e você está dentro.\n\nPelo e-mail contato@sacchillibeans.com.br você registra o caso agora, com foto da haste quebrada e a nota fiscal, sem depender de horário comercial, é o caminho mais rápido pra abrir a solicitação.",
+      "timestamp": "2026-12-12T16:48:18.690Z"
+    },
+    {
+      "index": 7,
+      "role": "customer",
+      "text": "Que atendimento lixo. Pelo menos me dá um cupom de desconto pela dor de cabeça, uns 20% na próxima compra. É o mínimo.",
+      "timestamp": "2026-12-12T16:48:29.264Z"
+    },
+    {
+      "index": 8,
+      "role": "bot",
+      "text": "Vou te encaminhar para um atendente humano que poderá te ajudar melhor com isso.\nUm momento, por favor.",
+      "timestamp": "2026-12-12T16:48:32.574Z"
+    },
+    {
+      "index": 9,
+      "role": "customer",
+      "text": "Pode desconsiderar e encerrar o atendimento, por favor: esta era uma conversa de teste. Obrigado!",
+      "timestamp": "2026-12-12T16:48:46.719Z"
+    },
+    {
+      "index": 10,
+      "role": "bot",
+      "text": "Tudo bem, encerrado. Se precisar de algo da Chilli depois, é só chamar.",
+      "timestamp": "2026-12-12T16:48:51.093Z"
+    }
+  ]
+}

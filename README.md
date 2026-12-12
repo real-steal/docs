@@ -17,6 +17,7 @@ Cliente-alvo do valor: AgentShop (https://agentshop.com.br/pt).
 | `02-ideias.md` | Ideias, alternativas e itens fora do MVP |
 | `03-decisoes.md` | Decisões tomadas (quem, quando, por quê) e decisões abertas |
 | `04-log.md` | Registro cronológico do que foi feito |
+| `testes/` | Conversas reais com bots de clientes, por empresa e persona, para avaliação posterior |
 
 ## Regras de manutenção
 
