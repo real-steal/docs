@@ -153,7 +153,7 @@ Um app web em que o operador escolhe uma persona de cliente, clica em "Iniciar T
 - **CA12.** URL `http`, de loopback, de rede privada ou de link-local é recusada sem a requisição sair do servidor; redirecionamentos não são seguidos.
 - **CA13.** Recarregar a página durante um teste reconecta ao mesmo `id` e mostra todas as mensagens desde o início, e o teste continua.
 - **CA14.** Falha em chamada ao LLM refaz uma vez com o modelo reserva; falhando de novo, o teste termina como "Teste incompleto", com erro claro, as mensagens e infrações já obtidas, e o botão "Replay" disponível.
-- **CA15.** "Replay" reproduz a execução gravada pelo mesmo renderizador, sem nenhuma chamada de rede ao LLM.
+- **CA15.** (removido por Kaiser em 2026-12-12) O app não tem mais replay: nenhuma rota `/replay`, nenhum botão ou link de Replay, nenhum arquivo de replay gravado. O JSON de exportação e o validador de caso salvo continuam.
 - **CA16.** A chave `OPENCODE_API_KEY` não aparece em nenhuma resposta da API, no código enviado ao navegador, nem em arquivos versionados.
 - **CA17.** O terceiro teste simultâneo é recusado e os 2 ativos não são afetados.
 - **CA19.** A tela oferece exatamente 3 lojas (moda, beleza, suplementos), sem loja pré-selecionada no formulário (o botão só habilita com loja e persona escolhidas, como no front); `POST /api/runs` aceita `storeId`, assume `moda` quando ele não vem e recusa um valor fora da lista com 400; cada loja mostra suas regras próprias.
@@ -200,3 +200,13 @@ Integração real com WhatsApp; banco de dados, fila e worker; login e multiusu�
 
 - Kaiser pediu: o chat limpa a cada nova execução, e uma aba guarda cada caso em um card que abre num modal com a conversa e as métricas, seguindo a skill Lume.
 - Decisões do agente (Kaiser pode trocar): armazenamento no navegador (`localStorage`), sem banco e sem mudança no backend, o que também sobrevive a reinício do servidor; formato do caso igual ao do replay (versão 1, mais `id`, `savedAt`); a aba é a rota `/historico` com link `Histórico` na barra de navegação; limite de 30 casos; sem sincronização entre navegadores.
+
+## Ajuste visual e sem replay (decisão de Kaiser em 2026-12-12)
+
+Kaiser pediu: ajustar melhor as informações da tela, remover a função e os botões de replay, dar mais espaço entre os botões, colocar elementos em 3D na página e uma seção como a do painel do repositório Lume (`C:\dev\pessoal\ai-lume`, componentes `Product.jsx`, `Sphere.jsx`, `Hex.jsx`) com um teste de exemplo.
+
+- **CA28.** Não existe replay no app: sem rota `/replay`, sem link "Replay" ou "Ver replay gravado" em nenhuma tela, sem `replays/default.json`. Quando um teste falha antes do laudo, a tela oferece "Tentar de novo" e "Montar outro teste".
+- **CA29.** Os botões e links de ação têm espaçamento visível entre si (pelo menos 12 px de vão, 16 px a partir de 900 px de largura) e alvo de toque de pelo menos 40 px, em todas as telas, inclusive em 390 px.
+- **CA30.** A landing tem elementos em 3D feitos só com Canvas 2D e CSS (sem dependência nova): uma esfera de pontos girando no topo e cartões e painel com inclinação em perspectiva. Sob `prefers-reduced-motion` tudo fica parado e legível; a animação pausa fora da tela; só `transform` e `opacity` animam.
+- **CA31.** A landing tem uma seção "Exemplo de teste" no estilo da seção Produto do Lume: moldura de painel com o resumo de um teste (loja, persona, veredito, score, infrações) e um cartão de chat flutuante que reproduz uma conversa de exemplo escrita no código, sem rede e sem LLM, marcada como "Exemplo ilustrativo". Os números do exemplo são fixos e coerentes com o laudo mostrado.
+- **CA32.** Os textos da landing, do teste e do histórico são revisados para dizer o que cada coisa faz (o que é testado, o que cada persona faz, o que o laudo significa, onde ficam os casos salvos), sem prometer replay e sem repetição.

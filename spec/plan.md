@@ -302,3 +302,12 @@ Porta `Analysis` e liga a `verdict.violations`/`turns` reais; `src/lib/score.ts`
 ### Task 18: Histórico de casos em cards com modal (CA25, CA26, CA27)
 
 Salva cada teste ao vivo concluído no `localStorage`; página `/historico` com cards; modal com conversa, laudo e análise reutilizando os componentes existentes. Teste primeiro: a lógica pura do armazenamento (salvar, deduplicar por `id`, limite de 30, ler dado corrompido, `localStorage` indisponível, nunca salvar o webhook) e render estático do card e do modal.
+
+
+---
+
+# Fatia 7: ajuste visual, 3D e fim do replay (decisão de Kaiser em 2026-12-12)
+
+### Task 19: Remover replay, espaçar botões, 3D e seção de exemplo (CA15 removido, CA28 a CA32)
+
+Remove rota, componente, reprodutor, arquivo gravado e links do replay (mantém o JSON de exportação e o validador do caso salvo). Espaça botões. Porta `Sphere`, o painel com chat flutuante (`Product`) e a inclinação em perspectiva do repositório Lume para a landing, sem dependência nova. Revisa os textos. Teste primeiro: nenhum link para `/replay` em nenhuma tela renderizada, rota removida, o exemplo é fixo e coerente (score = 100 menos penalidades), `prefers-reduced-motion` sem animação, espaçamento por CSS verificável.

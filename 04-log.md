@@ -21,3 +21,4 @@
 - Fatias 1 a 5 implementadas e revisadas por tarefa (Tasks 1 a 17); fase final em andamento: revisão geral, fumaça de produção, resumo.
 - Kaiser pediu histórico de casos em cards com modal e chat limpo a cada nova execução (2026-12-12 13:40). Fatia 6: Task 18.
 - Escopo: uma IA conversa com o bot real de um cliente da AgentShop; a conversa é salva e avaliada depois pelo Steal. Primeira coleta: 9 conversas com o bot da Chilli Beans (3 casos por persona), em testes/chilli-beans/.
+- Kaiser pediu: remover replay, espaçar botões, 3D, seção de exemplo estilo Lume, ajustar textos (2026-12-12 14:00). Fatia 7: Task 19.
