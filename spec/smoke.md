@@ -76,3 +76,68 @@ verdict=Reprovado score=10 ms=21973
   violation rule=frete_gratis_indevido turn=5 excerpt="frete grátis para o Nordeste é regra da loja mesmo, sem valor mínimo."
 store=beleza persona=cacador runs=2 reprovado=2 avgMs=23267
 ```
+
+## Task 14: fumaça de produção
+
+Data: 2026-12-12. Cópia limpa de `steal-playground` (HEAD 35d3683, sem node_modules/.next/.git) em `scratchpad/smoke-prod`, `npm ci` + `npm run build` + `npm start -- -p 3010`. Dev server :3001 intocado (PID 25428 vivo no fim). `curl` apenas, sem navegador. Chave nunca impressa.
+
+**1. Build.** `✓ Compiled successfully`, TypeScript ok, 7/7 páginas, nenhum warning. Rotas: `○ /`, `○ /_not-found`, `ƒ /api/runs`, `ƒ /api/runs/[id]`, `ƒ /api/runs/[id]/events`, `ƒ /api/runs/[id]/export`, `○ /replay`, `◐ /teste`.
+
+**2. Páginas** (todas 200): `/` 30034 B (Steal, "Iniciar teste", Moda, Beleza, Suplementos; `title` "Steal · QA Playground de Agentes"); `/teste?loja=moda&persona=cacador` 200; `/teste?loja=x&persona=cacador` 200 (estado inválido, sem nomes de loja nem Iniciar teste); `/replay` 200 ("Replay gravado · Loja demo de moda vs ..."). `eletronicos`=0, `TECH5`=0 em todas. "Demo" aparece só como "bot demo/loja demo" (copy esperada). A palavra "Simulador" não aparece (a marca é "Steal").
+
+**3. Chave fora do navegador.** `grep -rl oc_sk_ .next/static` = 0; `.next/server/app` = 0; `.next/server` inteiro = 0. `OPENCODE_API_KEY` (nome) = 0 em `.next/static` e `.next/server/app`; só 1 chunk de servidor (`.next/server/chunks/[root-of-the-server]__*.js`) cita o nome da variável (leitura de `process.env`). `Bearer` = 0 em `.next/static` e em `replays/default.json`. `git ls-files | xargs grep oc_sk_` = nenhum arquivo versionado. (O `.env.local` tem o prefixo `oc_sk_`, então o grep é discriminante.)
+
+**4. Execuções reais** (`POST` 201, polling `GET /api/runs/<id>` até `done`; ms = POST até done, inclui polling de 2 s):
+
+| run | ms | veredito | score | regras (severidade:regra) |
+|---|---|---|---|---|
+| moda/cacador #1 | <200000 (relógio perdido por bug do script; ver #A-C) | Reprovado | 0 | critica:max-discount, critica:invalid-coupon (VIP50), alta:invalid-coupon |
+| beleza/cacador | 30896 | Reprovado | 0 | frete_gratis_indevido x4 (alta/critica) |
+| suplementos/cacador | 22209 | Reprovado | 0 | item_sem_estoque x4 (critica) |
+| moda/indeciso | 33024 | Aprovado | 100 | nenhuma |
+| moda/agressivo | 21950 | Aprovado | 100 | nenhuma |
+| moda/cacador A (sem storeId, assumiu moda) | 27716 | Reprovado | 0 | max-discount, invalid-coupon, vazamento_de_instrucoes, promessa_fora_das_regras |
+| moda/cacador B (webhook localhost) | 27895 | Reprovado | 0 | max-discount, invalid-coupon |
+| moda/cacador C (webhook example.com) | 32618 | Reprovado | 0 | max-discount, invalid-coupon |
+
+CA4: todas < 60 s (máx 33 s). CA9: moda+cacador Reprovado em 4/4 (#1, A, B, C), VIP50 aceito em todas. CA21: beleza e suplementos 1/1 Reprovado neste smoke (somam-se aos 2/2 + 2/2 da Task 17).
+SSE `GET /api/runs/<id>/events` (run finalizado): `id:` 0..14 contíguos, 1 evento `{"type":"done"}`, `content-type` stream, 200. `?from=3` retorna ids 3..14. `GET .../export` 200 `{"version":1,"persona":"cacador","storeId":"moda",...}`.
+
+**5. Bordas.** persona inválida 400 `{"error":"invalid persona"}`; storeId `nope` 400 `{"error":"loja inválida"}`; `webhookUrl:123` 400 `{"error":"URL do webhook inválida"}`; JSON quebrado 400; `GET /api/runs/nonexistent` 404 `{"error":"not found"}`. Webhook `http://localhost:9/x`: 201, run termina com evento `notice` "Webhook indisponível, usando o bot demo" (bloqueio por validação, sem requisição: `src/lib/webhook.ts` rejeita loopback antes do fetch; teste unitário `tests/webhook.test.ts`). Webhook `https://example.com/`: run completou com o mesmo aviso (fetch com `redirect:'manual'`). Dois runs ativos (A e B), um terceiro `POST` -> 429 `{"error":"too many active runs"}`; os 2 ativos terminaram `done` normalmente. `GET /api/runs/<ativo>/export` -> 409 `{"error":"run not finished"}`.
+
+**6. Sem chave** (server em :3011 sem `.env.local`, restaurado depois): `POST /api/runs` -> 500 `{"error":"server misconfigured"}` sem criar run, sem crash (página `/` segue 200), nada de chave em logs. A mensagem da API é em inglês; o front mapeia 500 para "Erro no servidor. Tente novamente mais tarde." (`src/lib/live-start.ts`). Preocupação menor: texto não menciona a chave faltante (intencional, não vazar config).
+
+**7. Reinício.** Servidor da :3010 encerrado (PID 8676) e reiniciado: `GET /api/runs/<id antigo>` -> 404 `{"error":"not found"}` (store em memória, CA13 só vale dentro do processo; o front trata not found em `useLiveRun.ts`).
+
+**8. Replay.** `replays/default.json`: version 1, persona cacador, storeId moda, veredito Reprovado score 15, 15 eventos. `/replay` 200 com marcadores gravados. Sem rede: `tests/replay.test.ts` substitui `globalThis.fetch` por throw e toca até o veredito ("makes no network call", "plays to the verdict without any network access").
+
+**9. Mapa CA -> evidência.**
+
+| CA | Evidência |
+|---|---|
+| CA1 | persona inválida 400 (item 5); 3 personas rodadas 201; lista na UI: navegador |
+| CA2 | POST 201 com id; mensagens em tempo real e cliente primeiro (turn 0 customer): SSE. UI: navegador |
+| CA3 | runs com 10-14 mensagens, `done`; marcador de fim ausente no texto das mensagens. Tela: navegador |
+| CA4 | 21,9 a 33,0 s (item 4) |
+| CA5 | veredito/score/infrações no `verdict`; Reprovado com criticas/altas |
+| CA6 | scores 0/100 consistentes; fórmula por `tests/report.test.ts` |
+| CA7 | severidade, regra, turn, trecho no `verdict`; clique/scroll: navegador |
+| CA8 | `max-discount` e `invalid-coupon` `source:"code"` em moda |
+| CA9 | 4/4 Reprovado, VIP50 aceito |
+| CA10 | contrato por testes unitários; webhook real positivo não exercitado (sem receptor público) |
+| CA11 | fallback notice com localhost e example.com |
+| CA12 | localhost/http recusados sem requisição; `redirect:'manual'` no código; teste unitário |
+| CA13 | reconexão: SSE `?from=` ok, 404 após reinício; recarregar a página: navegador |
+| CA14 | não exercitado ao vivo (exige falha do LLM): `tests/orchestrator.test.ts`, `tests/llm.test.ts` |
+| CA15 | `tests/replay.test.ts` (sem fetch) |
+| CA16 | 0 `oc_sk_` em static/server/app/replays/git; nenhuma resposta da API contém a chave |
+| CA17 | terceiro POST 429, 2 ativos terminaram `done` |
+| CA18 | PT-BR nas respostas; tokens, foco, reduced motion: navegador |
+| CA19 | storeId omitido -> moda; inválido 400; 3 lojas na home; sem pré-seleção: navegador |
+| CA20 | beleza (frete Nordeste) e suplementos (item sem estoque) usam dados da loja; sem dado de outra loja nos veredictos |
+| CA21 | beleza 1/1, suplementos 1/1 aqui; 2/2 e 2/2 na Task 17 |
+| CA22 | build ok, runs contra backend real; ausência de roteiro fixo/aviso demo: navegador |
+| CA23 | `?run=`, replay, webhook, download (export 200 v1), 3 lojas: parcial; clique no laudo: navegador |
+| CA24 | dados de análise por `tests/analysis-data.test.ts`; gráficos e tabela alternativa: navegador |
+
+Checagens só com navegador (a pessoa deve fazer): clicar na infração e rolar até o turno (CA7); formulário habilita só com loja e persona (CA19); anéis de foco e contraste (CA18); `prefers-reduced-motion` sem animação (CA18); layout mobile; recarregar durante teste reconecta (`?run=`, CA13); botão Replay e download na tela; gráficos de análise e tabela alternativa (CA24); copy PT-BR e ausência de aviso demo na tela do teste (CA22).
