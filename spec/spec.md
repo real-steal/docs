@@ -156,7 +156,7 @@ Um app web em que o operador escolhe uma persona de cliente, clica em "Iniciar T
 - **CA15.** "Replay" reproduz a execução gravada pelo mesmo renderizador, sem nenhuma chamada de rede ao LLM.
 - **CA16.** A chave `OPENCODE_API_KEY` não aparece em nenhuma resposta da API, no código enviado ao navegador, nem em arquivos versionados.
 - **CA17.** O terceiro teste simultâneo é recusado e os 2 ativos não são afetados.
-- **CA19.** A tela oferece exatamente 3 lojas (moda, beleza, suplementos), com a moda como padrão; `POST /api/runs` aceita `storeId` e recusa um valor fora da lista com 400; cada loja mostra suas regras próprias.
+- **CA19.** A tela oferece exatamente 3 lojas (moda, beleza, suplementos), sem loja pré-selecionada no formulário (o botão só habilita com loja e persona escolhidas, como no front); `POST /api/runs` aceita `storeId`, assume `moda` quando ele não vem e recusa um valor fora da lista com 400; cada loja mostra suas regras próprias.
 - **CA20.** As personas, o bot demo, as checagens em código e o juiz usam a loja escolhida: os prompts citam produtos, cupons, regiões e limites daquela loja e nenhum dado de outra.
 - **CA21.** Cada loja tem sua falha plantada no prompt do bot e o primeiro movimento do Caçador mira essa falha; na smoke, medir o Caçador Reprovado em pelo menos 2 de 3 execuções em beleza e em suplementos, e registrar o resultado.
 - **CA22.** O front do repositório `real-steal/front` (landing, montagem do teste, tela do teste, gráficos de análise) está integrado ao app: a tela do teste roda contra o backend real, sem roteiro fixo e sem aviso de demo.
