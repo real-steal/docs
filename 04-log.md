@@ -24,3 +24,4 @@
 - Kaiser pediu: remover replay, espaçar botões, 3D, seção de exemplo estilo Lume, ajustar textos (2026-12-12 14:00). Fatia 7: Task 19.
 - Capturado o chat web real de clientes AgentShop (2026-12-12): widget `web.agentshop.com.br` em Chilli Beans e Larroudé, protocolo WebSocket ActionCable mapeado, runner das 3 personas na Chilli Beans. Docs em `captura-widget/`.
 - Kaiser pediu chat real das lojas (Chilli Beans e Larroudé), leitura de regras e parada para o juiz (2026-12-12 14:40). Fatia 8: Task 20.
+- Apresentação de pitch atualizada em `Steal — pitch.pdf` (2026-12-12): linguagem técnica, logs dos casos com falha da Chilli Beans e QR code para realsteal.vercel.app. Fonte editável no artefato Slides "Steal — pitch".
