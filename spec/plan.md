@@ -270,7 +270,7 @@ Decisão de Kaiser em 2026-12-12, depois da fatia 1. Insere-se antes da reconex�
 | CA8 | T3 | CA17 | T7 |
 | CA9 | T6, T8b, T14 | CA18 | T13 |
 | CA19 a CA21 | T8b | CA22, CA23 | T15 |
-| CA24 | T16 | | |
+| CA24 | T16 | CA25 a CA27 | T18 |
 
 ## Riscos de prazo
 
@@ -293,3 +293,12 @@ Porta `SiteNav`, a landing, `TestSetup`, `TestRun` e o CSS do front; liga ao bac
 ### Task 16: Gráficos de análise com dados reais (CA24)
 
 Porta `Analysis` e liga a `verdict.violations`/`turns` reais; `src/lib/score.ts` do front reaproveita as constantes de dedução do backend (sem duplicar a regra). Teste primeiro: funções puras dos dados dos gráficos.
+
+
+---
+
+# Fatia 6: histórico de casos (decisão de Kaiser em 2026-12-12)
+
+### Task 18: Histórico de casos em cards com modal (CA25, CA26, CA27)
+
+Salva cada teste ao vivo concluído no `localStorage`; página `/historico` com cards; modal com conversa, laudo e análise reutilizando os componentes existentes. Teste primeiro: a lógica pura do armazenamento (salvar, deduplicar por `id`, limite de 30, ler dado corrompido, `localStorage` indisponível, nunca salvar o webhook) e render estático do card e do modal.

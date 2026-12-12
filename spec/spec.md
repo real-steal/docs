@@ -162,6 +162,9 @@ Um app web em que o operador escolhe uma persona de cliente, clica em "Iniciar T
 - **CA22.** O front do repositório `real-steal/front` (landing, montagem do teste, tela do teste, gráficos de análise) está integrado ao app: a tela do teste roda contra o backend real, sem roteiro fixo e sem aviso de demo.
 - **CA23.** A integração preserva tudo que já existia: reconexão por `?run=<id>`, replay gravado sem rede, campo de webhook com fallback, laudo clicável, download do replay e as 3 lojas do backend (moda, beleza, suplementos).
 - **CA24.** Os gráficos da análise usam os dados reais do laudo (score por severidade, perda por infração, tamanho das mensagens) e têm tabela alternativa acessível.
+- **CA25.** "Rodar de novo" e um teste novo sempre começam com o chat, o laudo e a análise vazios; nada do teste anterior aparece na tela.
+- **CA26.** Todo teste ao vivo que termina (com veredito Aprovado, Reprovado ou Incompleto) é salvo automaticamente no navegador (`localStorage`), sem duplicar o mesmo `id`, com no máximo 30 casos (os mais antigos saem primeiro). O replay gravado não é salvo. A URL do webhook nunca é salva. Dados corrompidos ou `localStorage` indisponível não quebram a tela.
+- **CA27.** A página `/historico` mostra um card por caso salvo (loja, persona, veredito, score, número de infrações, data); clicar no card abre um modal com a conversa salva, o laudo (veredito, score, infrações clicáveis que levam ao turno dentro do modal) e a análise com os gráficos. O modal fecha com Esc, com o botão e clicando fora, devolve o foco ao card, e o fundo fica inerte. Dá para apagar um caso e limpar tudo (com confirmação). Estado vazio com chamada para montar um teste.
 - **CA18.** A interface está em português do Brasil, usa os tokens do `lume-design-system` e, com `prefers-reduced-motion`, não anima.
 
 ## Prazo e prioridade
@@ -192,3 +195,8 @@ Integração real com WhatsApp; banco de dados, fila e worker; login e multiusu�
 - Divergências resolvidas pelo agente (Kaiser pediu para ajustar): loja `eletronicos` do front vira `suplementos` (as 3 lojas aprovadas são moda, beleza, suplementos); produtos, cupons e regiões vêm de `src/data/stores/*.json`, e o front só acrescenta texto de apresentação (nome curto, frase de apoio); preços não existem no backend e saem dos cartões; o roteiro fixo (`demo-runs`) e o aviso "Demo" saem; o hook de stream do front dá lugar ao hook real com reconexão.
 - Rotas: `/` landing com montagem do teste; `/teste?loja=&persona=` inicia o teste real e passa a `?run=<id>`; `/replay` toca o replay gravado na mesma tela. A URL do webhook não vai para a query da página (pode carregar token): fica em `sessionStorage`.
 - Dependências: nenhuma nova (`@tailwindcss/turbopack`, `cacheComponents` e `partialPrefetching` do front não entram; o CSS do front é puro).
+
+## Histórico de casos (decisão de Kaiser em 2026-12-12)
+
+- Kaiser pediu: o chat limpa a cada nova execução, e uma aba guarda cada caso em um card que abre num modal com a conversa e as métricas, seguindo a skill Lume.
+- Decisões do agente (Kaiser pode trocar): armazenamento no navegador (`localStorage`), sem banco e sem mudança no backend, o que também sobrevive a reinício do servidor; formato do caso igual ao do replay (versão 1, mais `id`, `savedAt`); a aba é a rota `/historico` com link `Histórico` na barra de navegação; limite de 30 casos; sem sincronização entre navegadores.

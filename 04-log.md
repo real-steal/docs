@@ -19,3 +19,4 @@
 - Escopo alterado por Kaiser (2026-12-12, após a fatia 1): 3 lojas demo selecionáveis (moda, beleza, suplementos), webhook usa a loja selecionada. Spec: CA19 a CA21; plano: Task 8b.
 - Kaiser pediu para integrar o front de real-steal/front na fase final (2026-12-12). Fatia 5: Task 15 (UI real) e Task 16 (gráficos). Divergência resolvida: eletronicos vira suplementos; backend manda nos dados.
 - Fatias 1 a 5 implementadas e revisadas por tarefa (Tasks 1 a 17); fase final em andamento: revisão geral, fumaça de produção, resumo.
+- Kaiser pediu histórico de casos em cards com modal e chat limpo a cada nova execução (2026-12-12 13:40). Fatia 6: Task 18.
