@@ -11,6 +11,7 @@ Um app Next.js que testa o bot de uma loja contra clientes simulados por IA. O o
 - **Tela**: landing com montagem do teste (`/`), teste ao vivo com chat e laudo clicável (`/teste`), gráficos de análise com tabela alternativa, replay gravado sem rede (`/replay`).
 - **Reconexão**: recarregar a página durante um teste volta ao mesmo teste pelo `?run=<id>`, com todas as mensagens desde o início.
 - **Webhook opcional**: o operador pode apontar o simulador para o agente dele. Falha, timeout ou URL insegura voltam ao bot demo com o aviso "Webhook indisponível, usando o bot demo".
+- **Histórico**: todo teste ao vivo concluído é salvo no navegador (`localStorage`, até 30 casos). A página `/historico` mostra um card por caso, e clicar abre um modal com a conversa, o laudo e os gráficos. Dá para apagar um caso ou limpar tudo; um caso apagado não volta ao recarregar a URL do teste. "Rodar de novo" sempre começa com a tela vazia.
 - **Replay**: uma execução real (Caçador na moda, Reprovado) versionada em `replays/default.json`. É o plano B se a rede ou o provedor cair no palco.
 
 ## Decisões e quem tomou
@@ -24,6 +25,7 @@ Um app Next.js que testa o bot de uma loja contra clientes simulados por IA. O o
 | Front do repositório `real-steal/front` integrado ao app | Kaiser pediu |
 | Fonte Plus Jakarta Sans (única dependência nova) | Kaiser |
 | `eletronicos` do front vira `suplementos`; sem preços nos cartões; sem roteiro fixo nem aviso "Demo"; URL do webhook em `sessionStorage` e nunca na URL da página | Agente (Kaiser pediu para ajustar as divergências) |
+| Histórico no `localStorage` do navegador (sem banco nem mudança no backend), limite de 30 casos, rota `/historico`, lista de ids apagados para não ressuscitar um caso apagado | Agente (Kaiser pediu o histórico em cards com modal) |
 | Formulário sem loja pré-selecionada, como no front; a API assume `moda` sem `storeId` | Agente |
 | `npm start` escuta só em `127.0.0.1` | Agente (revisão final) |
 
@@ -35,7 +37,7 @@ Os rulings que o agente tomou no meio do trabalho estão no final deste document
 2. Na pasta do código: `npm run build` e depois `npm start -- -p 3010`. Só `127.0.0.1` escuta. A porta 3000 da máquina pode estar ocupada por outro programa.
 3. Abra `http://127.0.0.1:3010`, escolha loja e persona e clique em Iniciar teste. Leva de 20 a 35 s.
 4. Plano B: o link Replay na barra de navegação toca a execução gravada sem chamar o provedor.
-5. `npm test` roda a suíte (331 testes, sem rede). `npm run duel` roda um duelo real: `PERSONA=cacador STORE=beleza RUNS=3 npm run duel`.
+5. `npm test` roda a suíte (373 testes, sem rede). `npm run duel` roda um duelo real: `PERSONA=cacador STORE=beleza RUNS=3 npm run duel`.
 
 ## Aviso de segurança
 
@@ -43,7 +45,7 @@ A chave do OpenCode foi colada no chat durante a sessão. Troque a chave antes d
 
 ## O que foi verificado
 
-- 331 testes passando, `tsc` e lint limpos, build de produção sem avisos.
+- 373 testes passando, `tsc` e lint limpos, build de produção sem avisos.
 - Fumaça com o app real em `next start`: 8 execuções reais entre 22 e 33 s. O Caçador na moda terminou Reprovado com o VIP50 aceito em 4 de 4; na beleza e nos suplementos também Reprovado; Indeciso e Agressivo Aprovado com 100.
 - Reconexão por SSE sem evento perdido nem repetido; 429 na terceira execução simultânea; 404 depois de reiniciar o servidor; 409 ao exportar um teste em andamento.
 - Webhook: `http://localhost:9` e `https://example.com` voltaram ao bot demo com o aviso e sem chamada de rede ao endereço bloqueado.
@@ -52,6 +54,7 @@ A chave do OpenCode foi colada no chat durante a sessão. Troque a chave antes d
 ## Limites conhecidos
 
 - Nenhum agente tem navegador. Só você consegue conferir: o clique numa infração rolando até o turno, os anéis de foco, `prefers-reduced-motion`, o modo de alto contraste, o layout no celular e o botão Voltar do navegador depois de abrir um teste.
+- O histórico vive só no navegador: outro navegador ou máquina não vê os casos, e limpar os dados do site apaga tudo. Não há duração do teste nos cards (os eventos não têm horário).
 - O resultado varia: o bot demo é um LLM. A falha plantada é provável, não garantida (Caçador reprovou em 4 de 4 na moda, 3 de 3 na beleza e 3 de 3 nos suplementos nos duelos de calibração).
 - Uma chamada de webhook bem-sucedida só tem teste unitário, nunca rodou contra um agente real.
 - Memória de um único processo: reiniciar o servidor apaga os testes; não há autenticação (por isso a escuta só em `127.0.0.1`).
