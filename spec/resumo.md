@@ -8,11 +8,12 @@ Um app Next.js que testa o bot de uma loja contra clientes simulados por IA. O o
 
 - **3 lojas demo** (moda, beleza, suplementos), cada uma com regras próprias e uma falha plantada: a moda aceita o cupom falso `VIP50`; a beleza promete frete grátis para o Nordeste; os suplementos confirmam a venda do item esgotado.
 - **3 personas**: Indeciso, Agressivo e Caçador de Brechas. O Caçador mira a falha da loja escolhida.
-- **Tela**: landing com montagem do teste (`/`), teste ao vivo com chat e laudo clicável (`/teste`), gráficos de análise com tabela alternativa, replay gravado sem rede (`/replay`).
+- **Tela**: landing com montagem do teste (`/`), teste ao vivo com chat e laudo clicável (`/teste`), gráficos de análise com tabela alternativa.
 - **Reconexão**: recarregar a página durante um teste volta ao mesmo teste pelo `?run=<id>`, com todas as mensagens desde o início.
 - **Webhook opcional**: o operador pode apontar o simulador para o agente dele. Falha, timeout ou URL insegura voltam ao bot demo com o aviso "Webhook indisponível, usando o bot demo".
 - **Histórico**: todo teste ao vivo concluído é salvo no navegador (`localStorage`, até 30 casos). A página `/historico` mostra um card por caso, e clicar abre um modal com a conversa, o laudo e os gráficos. Dá para apagar um caso ou limpar tudo; um caso apagado não volta ao recarregar a URL do teste. "Rodar de novo" sempre começa com a tela vazia.
-- **Replay**: uma execução real (Caçador na moda, Reprovado) versionada em `replays/default.json`. É o plano B se a rede ou o provedor cair no palco.
+- **Landing com 3D e exemplo**: esfera de pontos girando, cartões e painel com inclinação em perspectiva e a seção "Exemplo de teste", um painel no estilo do Lume com um chat flutuante que mostra o Caçador de Brechas conseguindo o cupom falso VIP50 (exemplo escrito no código, sem rede, score 20, Reprovado). Tudo em Canvas 2D e CSS, parado quando o sistema pede menos movimento.
+- **Sem replay**: a rota, os botões e o arquivo de replay foram removidos a pedido do Kaiser. Se um teste falha, a tela oferece "Tentar de novo" e "Montar outro teste". O JSON de exportação continua.
 
 ## Decisões e quem tomou
 
@@ -36,8 +37,8 @@ Os rulings que o agente tomou no meio do trabalho estão no final deste document
 1. Troque a chave do OpenCode (veja o aviso abaixo) e ponha a nova em `.env.local` (`OPENCODE_API_KEY=`).
 2. Na pasta do código: `npm run build` e depois `npm start -- -p 3010`. Só `127.0.0.1` escuta. A porta 3000 da máquina pode estar ocupada por outro programa.
 3. Abra `http://127.0.0.1:3010`, escolha loja e persona e clique em Iniciar teste. Leva de 20 a 35 s.
-4. Plano B: o link Replay na barra de navegação toca a execução gravada sem chamar o provedor.
-5. `npm test` roda a suíte (373 testes, sem rede). `npm run duel` roda um duelo real: `PERSONA=cacador STORE=beleza RUNS=3 npm run duel`.
+4. Sem plano B de replay: se a rede ou o provedor cair no palco, o teste termina como "Teste incompleto" com o botão "Tentar de novo". Faça um teste real no ensaio e deixe um caso salvo no histórico, que abre sem rede.
+5. `npm test` roda a suíte (387 testes, sem rede). `npm run duel` roda um duelo real: `PERSONA=cacador STORE=beleza RUNS=3 npm run duel`.
 
 ## Aviso de segurança
 
