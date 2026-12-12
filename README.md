@@ -18,6 +18,7 @@ Cliente-alvo do valor: AgentShop (https://agentshop.com.br/pt).
 | `03-decisoes.md` | Decisões tomadas (quem, quando, por quê) e decisões abertas |
 | `04-log.md` | Registro cronológico do que foi feito |
 | `testes/` | Conversas reais com bots de clientes, por empresa e persona, para avaliação posterior |
+| `captura-widget/` | Como capturar o chat web real dos clientes AgentShop (WebSocket do widget) e runner Playwright |
 
 ## Regras de manutenção
 
