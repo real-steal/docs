@@ -14,3 +14,4 @@
 - Teste de modelos no plano Go; achados em `02-ideias.md`. Descoberto: endpoint `/zen/go/v1` e header `x-opencode-session`.
 - Grilling rodada 1 respondida (Q1 a Q9 aceitas): spec em `C:\dev\hackaton\spec`, UI em pt-BR, visual `agentshop-design`, 3 personas fixas, loja de moda demo com falha plantada, máx. 8 trocas, laudo em duas camadas, webhook com fallback e bloqueio de rede interna, replay JSON e execução local no pitch.
 - Q13 respondida: design system é `lume-design-system`. Fonte pendente (decisão #8).
+- Spec escrito em spec/spec.md, revisado por um revisor independente e ajustado. Kaiser decidiu manter todo o escopo (webhook incluso) com regra de corte da fatia 3. Demo: 2026-12-12 15:30.
