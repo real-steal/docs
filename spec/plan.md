@@ -269,7 +269,8 @@ Decisão de Kaiser em 2026-12-12, depois da fatia 1. Insere-se antes da reconex�
 | CA7 | T4, T13 | CA16 | T1, T2, T7, T14 |
 | CA8 | T3 | CA17 | T7 |
 | CA9 | T6, T8b, T14 | CA18 | T13 |
-| CA19 a CA21 | T8b | | |
+| CA19 a CA21 | T8b | CA22, CA23 | T15 |
+| CA24 | T16 | | |
 
 ## Riscos de prazo
 
@@ -277,3 +278,18 @@ Decisão de Kaiser em 2026-12-12, depois da fatia 1. Insere-se antes da reconex�
 - O CA9 depende de ajuste de prompt; se a meta de 4 em 5 não fechar até 13:10, ajusto o bot demo para a falha ser mais provável e registro no `smoke.md`.
 - Limite de uso do plano Go desconhecido: a T6 já roda 7 duelos reais seguidos e revela o problema cedo.
 - A chave usada nos testes ficou exposta no chat; trocar antes do pitch e atualizar o `.env`.
+
+
+---
+
+# Fatia 5: front integrado (decisão de Kaiser em 2026-12-12; roda antes da Task 14)
+
+Origem: repositório `https://github.com/real-steal/front.git` (clone de leitura). Verdade dos dados: o backend. Verdade do visual: a skill Lume.
+
+### Task 15: Landing, montagem do teste e tela do teste reais (CA22, CA23)
+
+Porta `SiteNav`, a landing, `TestSetup`, `TestRun` e o CSS do front; liga ao backend real; remove o roteiro fixo e a UI antiga (`Chat`, `PersonaPicker`, `VerdictPanel` antigos) depois de migrar todos os comportamentos. Teste primeiro: lógica pura de ligação (montar a URL do teste, ler loja e persona da query, fases) e render estático das páginas.
+
+### Task 16: Gráficos de análise com dados reais (CA24)
+
+Porta `Analysis` e liga a `verdict.violations`/`turns` reais; `src/lib/score.ts` do front reaproveita as constantes de dedução do backend (sem duplicar a regra). Teste primeiro: funções puras dos dados dos gráficos.

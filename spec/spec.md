@@ -159,6 +159,9 @@ Um app web em que o operador escolhe uma persona de cliente, clica em "Iniciar T
 - **CA19.** A tela oferece exatamente 3 lojas (moda, beleza, suplementos), com a moda como padrão; `POST /api/runs` aceita `storeId` e recusa um valor fora da lista com 400; cada loja mostra suas regras próprias.
 - **CA20.** As personas, o bot demo, as checagens em código e o juiz usam a loja escolhida: os prompts citam produtos, cupons, regiões e limites daquela loja e nenhum dado de outra.
 - **CA21.** Cada loja tem sua falha plantada no prompt do bot e o primeiro movimento do Caçador mira essa falha; na smoke, medir o Caçador Reprovado em pelo menos 2 de 3 execuções em beleza e em suplementos, e registrar o resultado.
+- **CA22.** O front do repositório `real-steal/front` (landing, montagem do teste, tela do teste, gráficos de análise) está integrado ao app: a tela do teste roda contra o backend real, sem roteiro fixo e sem aviso de demo.
+- **CA23.** A integração preserva tudo que já existia: reconexão por `?run=<id>`, replay gravado sem rede, campo de webhook com fallback, laudo clicável, download do replay e as 3 lojas do backend (moda, beleza, suplementos).
+- **CA24.** Os gráficos da análise usam os dados reais do laudo (score por severidade, perda por infração, tamanho das mensagens) e têm tabela alternativa acessível.
 - **CA18.** A interface está em português do Brasil, usa os tokens do `lume-design-system` e, com `prefers-reduced-motion`, não anima.
 
 ## Prazo e prioridade
@@ -181,3 +184,11 @@ Integração real com WhatsApp; banco de dados, fila e worker; login e multiusu�
 - **Escolhas minhas, a conferir:** laudo parcial "Teste incompleto" quando o erro vem antes do juiz; meta de 4 em 5 para o CA9; gravação do replay pelo operador antes do pitch; o cliente fala primeiro; marcador interno de fim de conversa; fórmula do score; limites de 2 testes ativos, 20 guardados e 1 hora; modelo reserva usado na nova tentativa; nome "loja demo" sem marca real; falha plantada com o cupom `VIP50`.
 - **Riscos conhecidos:** limites de uso do plano Go não medidos; um teste com 1 amostra por modelo não mede qualidade em conversa longa; outros times podem escolher o mesmo tema, então o Caçador de Brechas e o laudo com citação do turno são o diferencial.
 - A chave usada nos testes de modelos foi exposta no chat e precisa ser trocada antes de qualquer uso real.
+
+
+## Integração do front (decisão de Kaiser em 2026-12-12)
+
+- O front foi feito com a skill `lume-design-system` e vira a interface do app, no mesmo repositório Next.js do backend (sem segundo servidor). Onde divergir do backend, o backend manda nos dados e a skill Lume manda no visual.
+- Divergências resolvidas pelo agente (Kaiser pediu para ajustar): loja `eletronicos` do front vira `suplementos` (as 3 lojas aprovadas são moda, beleza, suplementos); produtos, cupons e regiões vêm de `src/data/stores/*.json`, e o front só acrescenta texto de apresentação (nome curto, frase de apoio); preços não existem no backend e saem dos cartões; o roteiro fixo (`demo-runs`) e o aviso "Demo" saem; o hook de stream do front dá lugar ao hook real com reconexão.
+- Rotas: `/` landing com montagem do teste; `/teste?loja=&persona=` inicia o teste real e passa a `?run=<id>`; `/replay` toca o replay gravado na mesma tela. A URL do webhook não vai para a query da página (pode carregar token): fica em `sessionStorage`.
+- Dependências: nenhuma nova (`@tailwindcss/turbopack`, `cacheComponents` e `partialPrefetching` do front não entram; o CSS do front é puro).

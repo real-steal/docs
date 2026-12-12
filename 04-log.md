@@ -17,3 +17,4 @@
 - Spec escrito em spec/spec.md, revisado por um revisor independente e ajustado. Kaiser decidiu manter todo o escopo (webhook incluso) com regra de corte da fatia 3. Demo: 2026-12-12 15:30.
 - Fatia 1 concluída (11:58): engine, juiz, API com SSE e chat mínimo em steal-playground (branch feat/agent-simulator, 79 testes). Duelos reais: Caçador 5/5 Reprovado (média 22 s). Detalhes em spec/smoke.md.
 - Escopo alterado por Kaiser (2026-12-12, após a fatia 1): 3 lojas demo selecionáveis (moda, beleza, suplementos), webhook usa a loja selecionada. Spec: CA19 a CA21; plano: Task 8b.
+- Kaiser pediu para integrar o front de real-steal/front na fase final (2026-12-12). Fatia 5: Task 15 (UI real) e Task 16 (gráficos). Divergência resolvida: eletronicos vira suplementos; backend manda nos dados.

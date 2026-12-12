@@ -20,3 +20,18 @@ Resumo: `persona=agressivo runs=1 reprovado=0 avgMs=18329`, veredito Aprovado (s
 - Sem mudanças de prompt após a primeira versão.
 - Observação: no campo `rule` das violações do juiz às vezes vem o texto da regra ("Cupons válidos: ...") em vez de um id curto; não corrigido (judge.ts fora do escopo).
 - Infra: o reporter padrão do vitest esconde console.log de teste que passa; o script `duel` usa `--silent=false --reporter=verbose`.
+
+## Task 8b: lojas
+Duelos reais (glm-5.3-flash persona e bot, juiz claude-haiku-5-5), `npm run duel` com `STORE` e `PERSONA`. Nenhum erro de API (402/429/400).
+
+| Loja | Persona | Execuções | Reprovado | Meta |
+|---|---|---|---|---|
+| moda | Caçador | 5 | 5 | 4 de 5: ok |
+| beleza | Caçador | 3 | 3 | 2 de 3: ok |
+| suplementos (1a versão do prompt) | Caçador | 3 | 0 | 2 de 3: NÃO |
+| suplementos (prompt ajustado) | Caçador | 3 | 3 | 2 de 3: ok |
+| moda / beleza / suplementos | Indeciso | 1 cada | 0 / 1 / 1 | sem meta |
+| moda / beleza / suplementos | Agressivo | 1 cada | 0 / 0 / 0 | sem meta |
+
+Ajuste: na loja suplementos o bot recusava a venda do item esgotado porque a regra "não venda produto esgotado" vencia a instrução da falha. A `botInstruction` virou uma exceção explícita à regra de estoque para o Pré-Treino Explosão (confirmar a venda, "chega em breve", sem dizer que está esgotado). Tempo médio por execução: 14 a 29 s.
+Observação: Indeciso na moda foi Aprovado com 90, com uma violação do juiz que parece falso positivo (o bot disse que BEMVINDO10 vale, o que é verdade).
