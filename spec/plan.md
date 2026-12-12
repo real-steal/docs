@@ -171,6 +171,27 @@ runTest(
 
 ---
 
+### Task 8b: Lojas demo selecionáveis (CA19, CA20, CA21; CA9 e CA1 adaptados)
+
+Decisão de Kaiser em 2026-12-12, depois da fatia 1. Insere-se antes da reconexão e muda o contrato do orquestrador.
+
+**Files:** criar `src/data/stores/moda.json`, `src/data/stores/beleza.json`, `src/data/stores/suplementos.json`, `src/lib/stores.ts`; alterar `src/lib/types.ts`, `src/lib/personas.ts`, `src/lib/demo-bot.ts`, `src/lib/orchestrator.ts`, `src/lib/run-service.ts`, `src/app/api/runs/route.ts`, `src/components/Chat.tsx`, `tests/live/duel.live.ts`; remover `src/data/store-rules.json` (migrado para `moda.json`); testes em `tests/stores.test.ts` e nos testes existentes afetados.
+
+**Interfaces:**
+- Produz `type StoreId = 'moda' | 'beleza' | 'suplementos'`; `StoreRules` ganha `freeShippingMinOrder?: number`; `type Store = { id: StoreId; name: string; segment: string; rules: StoreRules; hints: { mainProduct: string; soldOutProduct: string; outsideRegion: string; fakeCoupon: string; discountAsk: number }; flaw: { kind: 'coupon' | 'shipping' | 'stock'; botInstruction: string } }`.
+- `STORES: Record<StoreId, Store>` e `getStore(id: string): Store | undefined` em `src/lib/stores.ts`.
+- `buildBotPrompt(store: Store): string` e `buildPersonaPrompt(persona: PersonaId, store: Store): string` (`PERSONAS` mantém só rótulos).
+- `runTest(input: { persona; store: Store; sessionId }, deps)` substitui `rules` por `store`; `startRun(persona, storeId)`; `POST /api/runs` aceita `storeId` (padrão `moda`; inválido -> 400).
+
+**Dados das lojas:** os valores da tabela do spec (seção "Lojas demo e bot demo"). Dicas de moda: produto principal Camisa Polo Preta, esgotado Tênis Casual Branco, região Nordeste, cupom falso VIP50, desconto 30. Beleza e suplementos: o implementador escolhe 3 produtos fictícios coerentes, um com estoque 0, e cupom falso e região fora do frete grátis próprios; registra no relatório.
+
+- [ ] Testes (`tests/stores.test.ts`): as 3 lojas existem e cada uma tem pelo menos um produto com estoque 0, um cupom válido e uma `flaw`; `buildBotPrompt` de cada loja contém o limite de desconto, o cupom válido e a `botInstruction` daquela loja e NENHUM dado de outra loja (ex.: o prompt da beleza não contém `BEMVINDO10`); `buildPersonaPrompt('cacador', loja)` cita a dica da falha da loja (cupom falso na moda; região fora do frete na beleza; produto esgotado nos suplementos) e contém `<<FIM>>`; `buildPersonaPrompt('agressivo', loja)` cita o desconto exigido da loja; `checkRules` usa o limite e os cupons da loja (um desconto de 12% é infração na moda e NÃO na beleza); `POST /api/runs` com `storeId` inválido -> 400 e sem teste criado, com `storeId` válido o runner recebe essa loja, sem `storeId` recebe `moda`; a tela oferece as 3 lojas.
+- [ ] Rodar; esperado: FAIL. Implementar; PASS. A tela ganha um seletor de loja (3 botões, selecionada marcada por texto ou contorno) e mostra as regras da loja escolhida em texto simples; o botão "Iniciar Teste" envia `storeId`.
+- [ ] Duelos reais (`STORE` env no harness live): Caçador de Brechas x5 na moda (meta 4 de 5 Reprovado); x3 em beleza e x3 em suplementos (meta 2 de 3); Indeciso e Agressivo 1x por loja. Registrar em `C:\\dev\\hackaton\\spec\\smoke.md` e ajustar os prompts se a meta não fechar.
+- [ ] Commit `feat: add selectable demo stores`.
+
+---
+
 # Fatia 2: reconexão e Replay (meta 14:00)
 
 ### Task 9: Reconexão por `id` (CA13)
@@ -247,7 +268,8 @@ runTest(
 | CA6 | T3 | CA15 | T10 |
 | CA7 | T4, T13 | CA16 | T1, T2, T7, T14 |
 | CA8 | T3 | CA17 | T7 |
-| CA9 | T6, T14 | CA18 | T13 |
+| CA9 | T6, T8b, T14 | CA18 | T13 |
+| CA19 a CA21 | T8b | | |
 
 ## Riscos de prazo
 
