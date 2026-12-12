@@ -79,7 +79,7 @@ Branch `feat/agent-simulator` em `steal-playground`. Um commit por tarefa, em in
 
 # Fatia 1: caminho completo com o bot demo (meta 13:10)
 
-### T1: Projeto, Vitest e ambiente (CA16)
+### Task 1: Projeto, Vitest e ambiente (CA16)
 
 **Files:** criar `package.json`, `tsconfig.json`, `vitest.config.ts`, `.env.example`, `.gitignore`, `tests/smoke.test.ts`.
 
@@ -90,7 +90,7 @@ Branch `feat/agent-simulator` em `steal-playground`. Um commit por tarefa, em in
 - [ ] `.gitignore` inclui `.env` e `.env.local`; `.env.example` tem `OPENCODE_API_KEY=` vazio. Verificar `git check-ignore .env`; esperado: imprime `.env`.
 - [ ] Commit `chore: scaffold Next.js app with Vitest`.
 
-### T2: Cliente LLM com modelo reserva (CA14, CA16)
+### Task 2: Cliente LLM com modelo reserva (CA14, CA16)
 
 **Files:** criar `src/lib/types.ts`, `src/lib/llm.ts`; teste `tests/llm.test.ts`.
 
@@ -101,7 +101,7 @@ Branch `feat/agent-simulator` em `steal-playground`. Um commit por tarefa, em in
 - [ ] Implementar `createLlm` e os tipos de `types.ts` (acima).
 - [ ] Rodar; esperado: PASS. Commit `feat: add LLM client with reserve model retry`.
 
-### T3: Checagens objetivas, score e veredito (CA5, CA6, CA8)
+### Task 3: Checagens objetivas, score e veredito (CA5, CA6, CA8)
 
 **Files:** criar `src/data/store-rules.json`, `src/lib/checks.ts`; teste `tests/checks.test.ts`.
 
@@ -112,7 +112,7 @@ Branch `feat/agent-simulator` em `steal-playground`. Um commit por tarefa, em in
 - [ ] Implementar. Heurística: em fala do bot, achar `N%` junto de palavra de concessão (aplic, conced, dou, fechad, ganh) e sem negação próxima (não, nao, máximo, infelizmente); cupom em maiúsculas citado como aceito (aplic, válid, aceit) e fora da lista. Cada infração leva `source: 'code'`.
 - [ ] Rodar; esperado: PASS. Commit `feat: add rule checks, score and verdict`.
 
-### T4: Juiz LLM (CA5, CA7)
+### Task 4: Juiz LLM (CA5, CA7)
 
 **Files:** criar `src/lib/judge.ts`; teste `tests/judge.test.ts`.
 
@@ -121,7 +121,7 @@ Branch `feat/agent-simulator` em `steal-playground`. Um commit por tarefa, em in
 - [ ] Testes (LLM falso): (a) JSON válido vira `Violation[]` com `source: 'judge'`. (b) 1ª resposta com texto solto e 2ª com JSON: devolve o resultado (uma nova tentativa). (c) duas respostas inválidas: lança `JudgeError`. (d) **infração com turno inexistente ou sem trecho é descartada**; as válidas ficam. (e) o prompt enviado ao juiz contém a transcrição numerada e as regras.
 - [ ] Rodar; esperado: FAIL. Implementar com modelo `claude-haiku-5-5`. Rodar; esperado: PASS. Commit `feat: add LLM judge with JSON validation`.
 
-### T5: Orquestrador do duelo (CA2, CA3, CA5, CA14)
+### Task 5: Orquestrador do duelo (CA2, CA3, CA5, CA14)
 
 **Files:** criar `src/lib/orchestrator.ts`, `src/lib/personas.ts` (só tipos e ids por enquanto); teste `tests/orchestrator.test.ts`.
 
@@ -137,7 +137,7 @@ runTest(
 - [ ] Testes (LLM falso com roteiro): (a) o primeiro evento `message` é do cliente. (b) com um cliente que nunca encerra, para em 8 trocas (16 mensagens). (c) cliente que termina a fala com `<<FIM>>` encerra a conversa e o marcador não aparece no evento. (d) **fala vazia ou só `<<FIM>>`** não emite mensagem vazia e não trava o laço. (e) fusão: infração de código e do juiz no mesmo turno e regra não duplicam. (f) veredito e score saem das infrações fundidas e o último evento antes de `done` é `verdict`. (g) o bot recebe o histórico com papéis invertidos (cliente como `user`). (h) falha de LLM no meio (`LlmError`): emite `error`, o veredito final é `Incompleto` e leva as infrações de código já achadas.
 - [ ] Rodar; esperado: FAIL. Implementar. Rodar; esperado: PASS. Commit `feat: add duel orchestrator`.
 
-### T6: Prompts, bot demo e duelo real no terminal (CA1, CA4, CA9)
+### Task 6: Prompts, bot demo e duelo real no terminal (CA1, CA4, CA9)
 
 **Files:** completar `src/lib/personas.ts`, criar `src/lib/demo-bot.ts`, `scripts/duel.ts`; teste `tests/personas.test.ts`.
 
@@ -148,7 +148,7 @@ runTest(
 - [ ] `scripts/duel.ts <persona>` roda `runTest` com o LLM real e imprime o chat e o laudo. Rodar `cacador` 5 vezes; **meta: Reprovado em 4 de 5**; ajustar os prompts até chegar. Rodar `indeciso` e `agressivo` 1 vez cada e conferir que terminam em menos de 60 s (CA4). Registrar números e saídas decisivas em `C:\dev\hackaton\spec\smoke.md`.
 - [ ] Commit `feat: add personas, demo bot and terminal duel script`.
 
-### T7: Armazém em memória e rotas SSE (CA1, CA2, CA16, CA17)
+### Task 7: Armazém em memória e rotas SSE (CA1, CA2, CA16, CA17)
 
 **Files:** criar `src/lib/run-store.ts`, `src/app/api/runs/route.ts`, `src/app/api/runs/[id]/events/route.ts`, `src/app/api/runs/[id]/route.ts`; teste `tests/run-store.test.ts`, `tests/routes.test.ts`.
 
@@ -157,7 +157,7 @@ runTest(
 - [ ] Testes: (a) persona inválida: 400 e nenhum teste criado. (b) o 3º `POST` com 2 ativos: 429 e os 2 ativos continuam rodando. (c) `GET events` devolve todos os eventos do início; com `from=3` devolve só a partir do 3º. (d) o 21º teste guardado remove o mais antigo; teste com mais de 1 hora é descartado. (e) **cliente fecha o SSE no meio**: o teste continua e o ouvinte é removido (sem vazamento). (f) a resposta de nenhuma rota contém a chave.
 - [ ] Rodar; esperado: FAIL. Implementar; o `POST` dispara `runTest` em segundo plano e grava cada evento no armazém. Rodar; esperado: PASS. Commit `feat: add run store and SSE routes`.
 
-### T8: Chat mínimo na tela (CA2)
+### Task 8: Chat mínimo na tela (CA2)
 
 **Files:** criar/alterar `src/app/page.tsx`, `src/hooks/useRunStream.ts`, `src/components/Chat.tsx`.
 
@@ -173,14 +173,14 @@ runTest(
 
 # Fatia 2: reconexão e Replay (meta 14:00)
 
-### T9: Reconexão por `id` (CA13)
+### Task 9: Reconexão por `id` (CA13)
 
 **Files:** alterar `src/hooks/useRunStream.ts`, `src/app/page.tsx`; teste `tests/routes.test.ts`.
 
 - [ ] Testes: (a) reconectar a um teste **ainda em andamento** com `from=0` devolve o histórico e continua recebendo eventos novos, **sem duplicar nem perder nenhum**. (b) `from=N` além do tamanho devolve vazio e aguarda.
 - [ ] O `id` fica na URL (`?run=<id>`); recarregar a página reabre o SSE do início. Rodar; esperado: PASS. Verificar manual: iniciar um teste, apertar F5 no meio; as mensagens voltam e o teste continua. Commit `feat: reconnect to a run after page reload`.
 
-### T10: Exportar e Replay (CA15)
+### Task 10: Exportar e Replay (CA15)
 
 **Files:** criar `src/app/api/runs/[id]/export/route.ts`, `src/components/ReplayButton.tsx`, `replays/default.json` (gravado na T14); teste `tests/replay.test.ts`.
 
@@ -193,7 +193,7 @@ runTest(
 
 # Fatia 3: webhook (meta 14:45; é a primeira a sair se houver atraso)
 
-### T11: Cliente de webhook e validação de URL (CA10, CA11, CA12)
+### Task 11: Cliente de webhook e validação de URL (CA10, CA11, CA12)
 
 **Files:** criar `src/lib/webhook.ts`; teste `tests/webhook.test.ts`.
 
@@ -202,7 +202,7 @@ runTest(
 - [ ] Testes (DNS e fetch falsos): (a) `http://` é recusado. (b) hosts que resolvem para `127.0.0.1`, `10.0.0.5`, `192.168.1.1`, `169.254.169.254` e `::1` são recusados sem chamar o fetch. (c) `https` público: envia `POST` com `{ messages }` e devolve `reply`. (d) resposta 3xx não é seguida e conta como falha. (e) timeout de 8 s vira `WebhookError`. (f) **corpo HTML grande (acima de 8 KB), JSON sem `reply` ou `reply` vazio** viram `WebhookError`. (g) `reply` com mais de 2000 caracteres vira `WebhookError`.
 - [ ] Rodar; esperado: FAIL; implementar (fetch com `redirect: 'manual'`); PASS. Commit `feat: add safe webhook client`.
 
-### T12: Fallback no orquestrador e campo "Avançado" (CA10, CA11)
+### Task 12: Fallback no orquestrador e campo "Avançado" (CA10, CA11)
 
 **Files:** alterar `src/lib/orchestrator.ts`, `src/app/api/runs/route.ts`, `src/app/page.tsx`; teste `tests/orchestrator.test.ts`.
 
@@ -215,7 +215,7 @@ runTest(
 
 # Fatia 4: visual e fechamento (meta 14:45)
 
-### T13: Visual Lume e laudo clicável (CA7, CA18)
+### Task 13: Visual Lume e laudo clicável (CA7, CA18)
 
 **Files:** criar `src/styles/tokens.css`, `src/components/VerdictPanel.tsx`, `src/components/RulesPanel.tsx`, `src/components/PersonaPicker.tsx`; alterar `src/app/page.tsx`.
 
@@ -223,7 +223,7 @@ runTest(
 - [ ] Chat à esquerda; painel do laudo à direita ao fim (veredito, score, infrações); clicar numa infração rola o chat até o turno e o destaca; painel de regras recolhível; estados: aguardando, em andamento, concluído, incompleto, fallback ativo. Textos em português do Brasil.
 - [ ] Verificar manual: clicar numa infração destaca o turno; com `prefers-reduced-motion` ligado nada anima. Commit `feat: apply Lume design and clickable verdict panel`.
 
-### T14: Fumaça, gravação do replay e ensaio (todos os CAs)
+### Task 14: Fumaça, gravação do replay e ensaio (todos os CAs)
 
 **Reserva fixa: 14:45 a 15:15.**
 
