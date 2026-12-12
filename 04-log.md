@@ -10,3 +10,4 @@
 - Decisões de Kaiser: bot-alvo via webhook com fallback para o demo; stack Next.js único; repos `steal-playground` e `docs` criados e conectados.
 - Commit inicial da documentação enviado para `real-steal/docs` (`1914854`).
 - Lidas as skills `agent-qa-suite`, `agent-qa-run` e `whatsapp-web-qa`; lacuna do tema 6 registrada em `00-contexto.md`. Aberta a decisão #6 (contrato do webhook).
+- Chave do OpenCode Zen validada contra `/zen/v1/models` (lista de modelos obtida). Chave não registrada na documentação. Aberta a decisão #7 (escolha de modelos).

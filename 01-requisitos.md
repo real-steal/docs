@@ -27,7 +27,8 @@ Status: **rascunho**. Ainda não passou pelo gate de aprovação do spec. Os ite
 | ID | Requisito |
 |---|---|
 | RNF1 | Um teste completo termina em menos de 1 minuto |
-| RNF2 | `ANTHROPIC_API_KEY` só no servidor, nunca exposta ao front |
+| RNF2 | `OPENCODE_API_KEY` só no servidor (variável de ambiente), nunca exposta ao front nem commitada |
+| RNF6 | Cliente LLM isolado em uma função (`chat(model, messages)`) para trocar de modelo sem mexer no resto |
 | RNF3 | Sem dependência do repositório principal da AgentShop; comunicação só por REST/webhook |
 | RNF4 | UI simples e moderna; seguir o design system da AgentShop se aprovado (A) |
 | RNF5 | Roda local e em hospedagem gratuita |
