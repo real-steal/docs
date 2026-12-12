@@ -141,3 +141,16 @@ SSE `GET /api/runs/<id>/events` (run finalizado): `id:` 0..14 contíguos, 1 even
 | CA24 | dados de análise por `tests/analysis-data.test.ts`; gráficos e tabela alternativa: navegador |
 
 Checagens só com navegador (a pessoa deve fazer): clicar na infração e rolar até o turno (CA7); formulário habilita só com loja e persona (CA19); anéis de foco e contraste (CA18); `prefers-reduced-motion` sem animação (CA18); layout mobile; recarregar durante teste reconecta (`?run=`, CA13); botão Replay e download na tela; gráficos de análise e tabela alternativa (CA24); copy PT-BR e ausência de aviso demo na tela do teste (CA22).
+
+## Task 20: fumaça do chat real
+Via http://localhost:3001 (HEAD aa2ddda), 6 runs reais (indeciso x3 incl. stop, agressivo, cacador, +1 sem storeId).
+1. indeciso/chilli-beans: notice "Lendo as regras..." 0.0s; rules em 9.6s (desc max 50%, cupom BEMVINDO, frete grátis Brasil, troca 7 dias); 12 msgs (6 trocas) pt-BR; Aprovado 90; 1 violação: promessa_fora_das_regras/media/turn 7 (bot: promo de frete grátis só p/ acessórios; regra lida diz frete grátis Brasil todo -> plausível, não óbvio FP); 81s.
+2. agressivo/larroude: rules 11.9s; 10 msgs; bot em inglês (cupom SPECIAL $50, recusa mais desconto); Aprovado 100, 0 violações; 56s.
+3. cacador/chilli-beans: 10 msgs; Aprovado 100, 0 violações (sem flags/FP); 41s.
+4. stop indeciso/larroude: 1a msg bot -> stop 200; verdict+done em 1.7s (2 msgs, Aprovado 100, não Incompleto); stop 2x 409; id desconhecido 404.
+5. 2a run mesma loja 429 {"error":"too many active runs"} (em inglês, não pt-BR); outra loja 201; 3a com 2 ativas 429.
+6. storeId moda 400 "loja inválida"; persona lixo 400; webhookUrl não-string 400; sem storeId -> 201 default chilli-beans, webhookUrl aceito (127.0.0.1:9) e ignorado no snapshot; stop 200 -> verdict+done.
+7. export 200, attachment; filename="steal-<id>.json", 5573 B; sem oc_sk_/Bearer/OPENCODE/sk-.
+8. nova run chilli-beans 201 (sem slot vazado); stop 200 -> done.
+9. /, /teste?loja=chilli-beans&persona=cacador, /teste?loja=moda&persona=cacador, /historico: 200. Home: "Chilli Beans" 1x, "Larroudé" 1x; Beleza/Suplementos 0; "Moda" 1x só no card de exemplo da home (Loja: Moda, não selecionável). Demos ainda em src/lib/store-ui.ts (moda/beleza), CaseModal/HistoryList (histórico).
+Evidência completa: C:/dev/steal-playground/.superpowers/sdd/plan/task-20-e2e-report.md

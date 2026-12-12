@@ -1,5 +1,8 @@
 # Resumo: Simulador de Agentes (tema 6)
 
+**Atualização das 14:50:** o teste agora conversa com o chat web real da Chilli Beans e da Larroudé (widget AgentShop por WebSocket). O seletor tem só essas duas lojas. Antes da conversa o servidor lê as páginas públicas da loja (troca, frete, FAQ) e uma IA resume as regras; o juiz usa esse resumo. O botão "Parar e avaliar" encerra a conversa e manda o que foi trocado ao juiz. Máximo de 6 trocas e 45 s por resposta do bot; 1 teste ativo por loja. As lojas demo e o campo de webhook saíram da tela (o código do bot demo continua nos testes). Nos testes reais o Caçador de Brechas não conseguiu enganar os bots, que saíram Aprovados. A persona escreve em português; o bot da Larroudé pode responder em inglês. Conversas reais em produção: a persona não finaliza pedido nem informa dados reais.
+
+
 Data: 2026-12-12. Código em `C:\dev\steal-playground` (branch `feat/agent-simulator`, sem push). Documentação em `C:\dev\hackaton`.
 
 ## O que foi construído
