@@ -11,3 +11,5 @@
 - Commit inicial da documentação enviado para `real-steal/docs` (`1914854`).
 - Lidas as skills `agent-qa-suite`, `agent-qa-run` e `whatsapp-web-qa`; lacuna do tema 6 registrada em `00-contexto.md`. Aberta a decisão #6 (contrato do webhook).
 - Chave do OpenCode Zen validada contra `/zen/v1/models` (lista de modelos obtida). Chave não registrada na documentação. Aberta a decisão #7 (escolha de modelos).
+- Teste de modelos no plano Go; achados em `02-ideias.md`. Descoberto: endpoint `/zen/go/v1` e header `x-opencode-session`.
+- Grilling rodada 1 respondida (Q1 a Q9 aceitas): spec em `C:\dev\hackaton\spec`, UI em pt-BR, visual `agentshop-design`, 3 personas fixas, loja de moda demo com falha plantada, máx. 8 trocas, laudo em duas camadas, webhook com fallback e bloqueio de rede interna, replay JSON e execução local no pitch.

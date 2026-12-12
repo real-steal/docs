@@ -28,6 +28,7 @@ Status: **rascunho**. Ainda não passou pelo gate de aprovação do spec. Os ite
 |---|---|
 | RNF1 | Um teste completo termina em menos de 1 minuto |
 | RNF2 | `OPENCODE_API_KEY` só no servidor (variável de ambiente), nunca exposta ao front nem commitada |
+| RNF7 | Chamadas ao OpenCode Go usam `https://opencode.ai/zen/go/v1/chat/completions` com o header `x-opencode-session`; sem ele a API devolve 400 `MissingSessionID` |
 | RNF6 | Cliente LLM isolado em uma função (`chat(model, messages)`) para trocar de modelo sem mexer no resto |
 | RNF3 | Sem dependência do repositório principal da AgentShop; comunicação só por REST/webhook |
 | RNF4 | UI simples e moderna; seguir o design system da AgentShop se aprovado (A) |
