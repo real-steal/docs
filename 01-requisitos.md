@@ -31,7 +31,7 @@ Status: **rascunho**. Ainda não passou pelo gate de aprovação do spec. Os ite
 | RNF7 | Chamadas ao OpenCode Go usam `https://opencode.ai/zen/go/v1/chat/completions` com o header `x-opencode-session`; sem ele a API devolve 400 `MissingSessionID` |
 | RNF6 | Cliente LLM isolado em uma função (`chat(model, messages)`) para trocar de modelo sem mexer no resto |
 | RNF3 | Sem dependência do repositório principal da AgentShop; comunicação só por REST/webhook |
-| RNF4 | UI simples e moderna; seguir o design system da AgentShop se aprovado (A) |
+| RNF4 | UI simples e moderna; seguir a skill `lume-design-system` (tokens papel, tinta e lima; movimento só com transform e opacity; bloco prefers-reduced-motion) |
 | RNF5 | Roda local e em hospedagem gratuita |
 
 ## Fora do MVP
