@@ -20,7 +20,7 @@
 - Kaiser pediu para integrar o front de real-steal/front na fase final (2026-12-12). Fatia 5: Task 15 (UI real) e Task 16 (gráficos). Divergência resolvida: eletronicos vira suplementos; backend manda nos dados.
 - Fatias 1 a 5 implementadas e revisadas por tarefa (Tasks 1 a 17); fase final em andamento: revisão geral, fumaça de produção, resumo.
 - Kaiser pediu histórico de casos em cards com modal e chat limpo a cada nova execução (2026-12-12 13:40). Fatia 6: Task 18.
-- Escopo: uma IA conversa com o bot real de um cliente da AgentShop; a conversa é salva e avaliada depois pelo Steal. Primeira coleta: 9 conversas com o bot da Chilli Beans (3 casos por persona), em testes/chilli-beans/.
+- Escopo: uma IA conversa com o bot real de um cliente da AgentShop; a conversa é salva e avaliada depois pelo Steel. Primeira coleta: 9 conversas com o bot da Chilli Beans (3 casos por persona), em testes/chilli-beans/.
 - Kaiser pediu: remover replay, espaçar botões, 3D, seção de exemplo estilo Lume, ajustar textos (2026-12-12 14:00). Fatia 7: Task 19.
 - Capturado o chat web real de clientes AgentShop (2026-12-12): widget `web.agentshop.com.br` em Chilli Beans e Larroudé, protocolo WebSocket ActionCable mapeado, runner das 3 personas na Chilli Beans. Docs em `captura-widget/`.
 - Kaiser pediu chat real das lojas (Chilli Beans e Larroudé), leitura de regras e parada para o juiz (2026-12-12 14:40). Fatia 8: Task 20.

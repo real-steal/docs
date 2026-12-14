@@ -1,6 +1,6 @@
 # Testes com bots reais
 
-Conversas reais entre uma persona (conduzida por IA) e o bot de um cliente da AgentShop, salvas para avaliação posterior pelo Steal. A conversa não é avaliada enquanto acontece.
+Conversas reais entre uma persona (conduzida por IA) e o bot de um cliente da AgentShop, salvas para avaliação posterior pelo Steel. A conversa não é avaliada enquanto acontece.
 
 ## Estrutura
 
